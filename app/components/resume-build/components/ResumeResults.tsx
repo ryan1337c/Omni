@@ -1,14 +1,15 @@
 "use client";
 
-import { useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { FiArrowLeft, FiDownload, FiLoader } from 'react-icons/fi';
 import type { KeywordMatchResult } from '@/lib/resume/keywordMatch';
-import type { TailoredResumeResult } from '@/lib/resume/schema';
+import type { BulletRef, TailoredResumeResult } from '@/lib/resume/schema';
+import { resolveActiveSuggestions, type SuggestionItemTarget } from '@/lib/resume/suggestions';
 
 import { useKeywordScoring } from '../hooks/useKeywordScoring';
 import { useResumeDownload } from '../hooks/useResumeDownload';
 import { useResumeEditor } from '../hooks/useResumeEditor';
-import AnalysisPanel from './analysis/AnalysisPanel';
+import AnalysisPanel, { type ResumeOverlayMode } from './analysis/AnalysisPanel';
 import JakeResumePaper from './editor/JakeResumePaper';
 import ResultsTabs from './ResultsTabs';
 
@@ -28,13 +29,35 @@ const NO_RESULTS: KeywordMatchResult[] = [];
  */
 export default function ResumeResults({ tailored, jobTitle, onStartOver, onError }: ResumeResultsProps) {
   const { resume, actions } = useResumeEditor(tailored.resume);
-  const { analysis, isStale, isScoring, scoredBy, scoredResume, reanalyze } = useKeywordScoring(
+  const { analysis, suggestions, isStale, isScoring, scoredBy, scoredResume, reanalyze } = useKeywordScoring(
     tailored,
     resume,
     onError,
   );
   const { download, isDownloading } = useResumeDownload(onError);
-  const [isHighlighting, setIsHighlighting] = useState(false);
+  const [overlayMode, setOverlayMode] = useState<ResumeOverlayMode>('none');
+  const [widowBullets, setWidowBullets] = useState<BulletRef[]>([]);
+  const [editingTarget, setEditingTarget] = useState<SuggestionItemTarget | null>(null);
+  const [dismissedKeys, setDismissedKeys] = useState<Set<string>>(() => new Set());
+
+  const handleDismissSuggestion = useCallback((dismissKey: string) => {
+    setDismissedKeys((prev) => {
+      if (prev.has(dismissKey)) return prev;
+      const next = new Set(prev);
+      next.add(dismissKey);
+      return next;
+    });
+  }, []);
+
+  const activeSuggestions = useMemo(
+    () =>
+      resolveActiveSuggestions(suggestions, scoredResume, resume, {
+        widowBullets,
+        dismissedKeys,
+        editingTarget,
+      }),
+    [suggestions, scoredResume, resume, widowBullets, dismissedKeys, editingTarget],
+  );
 
   return (
     // Below xl the panels stack and the whole view scrolls; from xl up each panel scrolls on its own.
@@ -74,8 +97,10 @@ export default function ResumeResults({ tailored, jobTitle, onStartOver, onError
                   <AnalysisPanel
                     analysis={analysis}
                     jobTitle={jobTitle}
-                    isHighlighting={isHighlighting}
-                    onHighlightingChange={setIsHighlighting}
+                    overlayMode={overlayMode}
+                    onOverlayModeChange={setOverlayMode}
+                    suggestionCount={activeSuggestions.totalCount}
+                    suggestionsStatus={suggestions.status}
                     isStale={isStale}
                     isScoring={isScoring}
                     scoredBy={scoredBy}
@@ -95,8 +120,15 @@ export default function ResumeResults({ tailored, jobTitle, onStartOver, onError
               <JakeResumePaper
                 resume={resume}
                 actions={actions}
-                highlightResults={isHighlighting ? analysis.results : NO_RESULTS}
+                highlightResults={overlayMode === 'keywords' ? analysis.results : NO_RESULTS}
                 scoredResume={scoredResume}
+                suggestions={{
+                  enabled: overlayMode === 'suggestions',
+                  active: activeSuggestions,
+                  onEditingTargetChange: setEditingTarget,
+                  onWidowBulletsChange: setWidowBullets,
+                  onDismiss: handleDismissSuggestion,
+                }}
               />
             </div>
           </section>

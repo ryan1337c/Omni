@@ -3,6 +3,13 @@ import {
   InvalidResumeJsonError,
   parseTailoredResponse,
 } from "./parseResumeJson";
+import {
+  BULLET_CORE_RULES,
+  BULLET_METRICS_RULE,
+  HONOR_CONTEXT_RULE,
+  SUMMARY_WRITING_RULE,
+  WIDOW_LINE_RULE,
+} from "./resumeRules";
 import type { TailoredResumeResponse } from "./schema";
 
 export const TAILORED_RESUME_MODEL = "claude-sonnet-5-5";
@@ -133,14 +140,10 @@ export function buildTailoredResumeSystemPrompt(): string {
     "",
     "## Resume rules",
     "- Tailor experience and project bullets to the important keywords in the job description.",
-    "- Format every experience and project bullet as: Action verb + what you did + method or tools + result or purpose.",
-    "- Lead each experience and project bullet with a strong, accurate action verb that reflects the candidate's true level of ownership (whether they led, contributed, or assisted). Never inflate ownership.",
-    "- Include concrete specifics from the source resume (such as who was served, what was handled, and at what scale).",
-    "- Cut unsupported filler claims such as \"results-driven\", \"excellent\", or \"team player\" unless the bullet proves them.",
-    "- Give each experience and project bullet one primary accomplishment and avoid repeating the same accomplishment across bullets.",
-    "- Use numbers and metrics only when they are explicitly stated in the source resume; never invent, estimate, or extrapolate figures. In experience and project bullets, when the source has no metric, give a clear qualitative result or purpose.",
-    "- Write the summary as one paragraph of 2 to 4 sentences following Who, What, Value: who the candidate is (role, experience, specialty), what they have done that matters for this job, and the value they would bring to this employer. Cut empty buzzwords. You may expand a one-line source summary using facts found elsewhere in the source, but never invent any.",
-    "- For each honor, set `description` to one short clause explaining why it was won or the scale of the competition, only when the source gives that context. Otherwise use an empty string. Never invent honors, issuers, or dates.",
+    ...BULLET_CORE_RULES.map((rule) => `- ${rule}`),
+    `- ${BULLET_METRICS_RULE} Use numbers and metrics only when they are explicitly stated in the source resume; never invent, estimate, or extrapolate figures.`,
+    `- ${SUMMARY_WRITING_RULE} You may expand a one-line source summary using facts found elsewhere in the source, but never invent any.`,
+    `- ${HONOR_CONTEXT_RULE} Add it only when the source gives that context; otherwise use an empty string. Never invent honors, issuers, or dates.`,
     "- Do not invent jobs, employers, or degrees.",
     "- Do not add new categories in the skills section. Use only the categories provided in the source resume, in their original order.",
     "- Keep existing skills listed in the source resume (do not remove them just because they are not backed by a bullet), and only add a skill to a category if it can be implied from the source resume. When a JD-relevant skill listed in the source resume is truthfully supported by an experience or project entry, name it in a relevant bullet without inventing usage.",
@@ -150,7 +153,7 @@ export function buildTailoredResumeSystemPrompt(): string {
     "- Prefer JD-aligned language over preserving original phrasing. But do not litter every phrase with keywords, only add them if it is implied from the source resume.",
     "- For keywords that are alternatives of one another, name every option the source resume supports, in the job description's wording, and never add an option the source does not show.",
     "- Preserve real dates and locations from the source.",
-    "- Prefer each experience and project bullet to be one line (roughly 100 characters). Use a second line only if one line cannot cover the work adequately. However, if the resulting second line is only a single word or a short hanging phrase that covers less than 1/4 of the line length (a widow), shorten the bullet so it fits on one line.",
+    `- ${WIDOW_LINE_RULE}`,
     "- Prefer a single page.",
     "",
     "## Keyword rules",

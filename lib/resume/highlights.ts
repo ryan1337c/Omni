@@ -1,6 +1,6 @@
-import { entryIdentity } from "./entryFields";
+import { scoredEntryOf } from "./entryFields";
 import { highlightedKeywords, isSemanticKeyword, type KeywordMatchResult } from "./keywordMatch";
-import type { BulletRef, EntrySource, JdKeyword, PlacementSource, ResumeContent } from "./schema";
+import type { BulletRef, JdKeyword, PlacementSource, ResumeContent } from "./schema";
 
 /** What to mark on the resume on screen, which may have changed since it was scored. */
 export type ResumeHighlights = {
@@ -9,21 +9,6 @@ export type ResumeHighlights = {
   /** Whether a live Bullet is the one Jev judged a specific example of a Soft Skill. */
   isDemonstratingBullet(bullet: BulletRef): boolean;
 };
-
-/**
- * The scored Entry a live Entry is, matched by its `entryIdentity` so added, removed, or reordered
- * Entries keep their own evidence. Null when the live Entry was not scored, was renamed, or can't be
- * told apart.
- */
-function scoredEntryOf(live: EntrySource, scored: ResumeContent, liveResume: ResumeContent): EntrySource | null {
-  const identity = entryIdentity(liveResume, live);
-  if (identity === undefined) return null;
-  if (entryIdentity(scored, live) === identity) return live;
-  const matches = scored[live.section]
-    .map((_, entry) => ({ section: live.section, entry }))
-    .filter((candidate) => entryIdentity(scored, candidate) === identity);
-  return matches.length === 1 ? matches[0] : null;
-}
 
 /**
  * `results` were scored against `scored`, so their Entry and Bullet indexes point into it; `live` is

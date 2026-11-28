@@ -615,6 +615,11 @@ input {
 ::highlight(resume-demonstrating-bullet) {
   background-color: #fffbeb; /* amber-50 */
 }
+
+/* Bullets, Honors, and Professional Summary spans with an active Suggestion. */
+::highlight(resume-suggestion) {
+  background-color: #fef3c7; /* amber-100 */
+}
 /* ---------- Landing hero: orbit animation ---------- */
 
 @keyframes hero-spin { to { transform: rotate(360deg); } }

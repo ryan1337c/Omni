@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { FiLoader, FiRefreshCw } from 'react-icons/fi';
 import { resolveCategory, type RequirementResult, type ResumeScore } from '@/lib/resume/keywordMatch';
-import type { KeywordCategory, KeywordScoring, ResumeContent } from '@/lib/resume/schema';
+import type { KeywordCategory, KeywordScoring, ResumeContent, SuggestionPass } from '@/lib/resume/schema';
 
 import { KEYWORD_GROUPS, SCORE_RING_COLORS } from '../../constants';
 import KeywordGroup from './KeywordGroup';
@@ -12,11 +12,15 @@ import { coverageSummary, REQUIRED_GUIDE, requiredSummary } from './depthBands';
 import ScoreRing from './ScoreRing';
 import Switch from './Switch';
 
+export type ResumeOverlayMode = 'none' | 'keywords' | 'suggestions';
+
 type AnalysisPanelProps = {
   analysis: ResumeScore;
   jobTitle: string;
-  isHighlighting: boolean;
-  onHighlightingChange: (enabled: boolean) => void;
+  overlayMode: ResumeOverlayMode;
+  onOverlayModeChange: (mode: ResumeOverlayMode) => void;
+  suggestionCount: number;
+  suggestionsStatus: SuggestionPass['status'];
   /** True once the editor's resume is not the one this analysis describes. */
   isStale: boolean;
   isScoring: boolean;
@@ -37,8 +41,10 @@ function groupByCategory(requirements: RequirementResult[]): Record<KeywordCateg
 export default function AnalysisPanel({
   analysis,
   jobTitle,
-  isHighlighting,
-  onHighlightingChange,
+  overlayMode,
+  onOverlayModeChange,
+  suggestionCount,
+  suggestionsStatus,
   isStale,
   isScoring,
   scoredBy,
@@ -51,7 +57,8 @@ export default function AnalysisPanel({
   const requiredShown = useMemo(() => requiredSummary(requirements), [requirements]);
   const [highlightRequired, setHighlightRequired] = useState(false);
   const isKeywordFallback = scoredBy === 'keyword';
-  const canReanalyze = isStale && !isScoring;
+  const suggestionsUnavailable = suggestionsStatus === 'unavailable';
+  const canReanalyze = (isStale || suggestionsUnavailable) && !isScoring;
 
   return (
     <div className="space-y-6">
@@ -77,7 +84,9 @@ export default function AnalysisPanel({
                       ? 'Scoring your resume'
                       : isStale
                         ? 'Score the resume again'
-                        : 'No edits since the last score'
+                        : suggestionsUnavailable
+                          ? 'Retry suggestions'
+                          : 'No edits since the last score'
                   }
                   className={`inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 shadow-sm transition-colors hover:bg-slate-50 disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-gray-200 dark:hover:bg-slate-700 ${
                     isScoring ? 'disabled:cursor-wait' : 'disabled:cursor-not-allowed'
@@ -193,14 +202,52 @@ export default function AnalysisPanel({
         ) : null,
       )}
 
-      <div className="flex items-center justify-between gap-4 border-t border-slate-200 pt-4 dark:border-slate-700">
-        <div className="min-w-0">
-          <p className="text-sm font-medium text-slate-900 dark:text-white">Highlight keywords</p>
-          <p className="mt-0.5 text-xs text-slate-600 dark:text-gray-400">
-            Mark matched keywords on the resume
-          </p>
+      <div className="space-y-4 border-t border-slate-200 pt-4 dark:border-slate-700">
+        <div className="flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-slate-900 dark:text-white">Highlight keywords</p>
+            <p className="mt-0.5 text-xs text-slate-600 dark:text-gray-400">
+              Mark matched keywords on the resume
+            </p>
+          </div>
+          <Switch
+            checked={overlayMode === 'keywords'}
+            onChange={(enabled) => onOverlayModeChange(enabled ? 'keywords' : 'none')}
+            label="Highlight keywords"
+          />
         </div>
-        <Switch checked={isHighlighting} onChange={onHighlightingChange} label="Highlight keywords" />
+
+        <div className="flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <p className="text-sm font-medium text-slate-900 dark:text-white">Suggestions</p>
+              {suggestionsUnavailable ? (
+                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-slate-700 dark:text-gray-300">
+                  Unavailable
+                </span>
+              ) : suggestionCount > 0 ? (
+                <span className="rounded-full border border-amber-300/70 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200">
+                  {suggestionCount}
+                </span>
+              ) : (
+                <span className="text-[11px] font-medium text-slate-500 dark:text-gray-400">
+                  No suggestions
+                </span>
+              )}
+            </div>
+            <p className="mt-0.5 text-xs text-slate-600 dark:text-gray-400">
+              {suggestionsUnavailable
+                ? 'Unavailable — try Re-analyze'
+                : 'Highlight items to improve against our Resume Rules'}
+            </p>
+          </div>
+          <Switch
+            checked={overlayMode === 'suggestions'}
+            onChange={(enabled) => onOverlayModeChange(enabled ? 'suggestions' : 'none')}
+            label="Suggestions"
+            tone="amber"
+          />
+        </div>
       </div>
 
       <Legend variant={isKeywordFallback ? 'match' : 'depth'} />

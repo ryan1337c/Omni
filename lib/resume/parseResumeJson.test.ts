@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { parseKeywords, parseResumeContent } from "./parseResumeJson";
+import {
+  InvalidResumeJsonError,
+  parseKeywords,
+  parseResumeContent,
+  parseSuggestionPass,
+} from "./parseResumeJson";
 
 const header = { name: "Jake Ryan", phone: "", email: "", linkedin: "", github: "" };
 
@@ -106,5 +111,146 @@ describe("parseKeywords", () => {
     ]);
 
     expect(keywords.map(({ alternatives }) => alternatives)).toEqual(["", "", ""]);
+  });
+});
+
+describe("parseSuggestionPass", () => {
+  const sampleResume = parseResumeContent({
+    header,
+    summary: "Backend engineer with 3 years of Node.js experience. Results-driven team player.",
+    experience: [
+      {
+        title: "Software Engineer",
+        company: "Acme",
+        location: "Austin, TX",
+        dates: "Jan 2023 -- Present",
+        bullets: ["Built checkout APIs in Node.js."],
+      },
+    ],
+    projects: [
+      {
+        name: "CacheKit",
+        technologies: "Redis, TypeScript",
+        dates: "2024",
+        bullets: ["Created a caching helper library."],
+      },
+    ],
+    honors: [
+      {
+        title: "Best Hack",
+        issuer: "HackTX",
+        date: "2023",
+        description: "",
+      },
+    ],
+  });
+
+  it("parses valid Bullet, Professional Summary, and Honor Suggestions", () => {
+    const pass = parseSuggestionPass(
+      {
+        status: "ok",
+        suggestions: [
+          {
+            target: { section: "experience", entry: 0, bullet: 0 },
+            message: "Add a concrete metric such as throughput or latency reduction.",
+          },
+          {
+            target: { section: "projects", entry: 0, bullet: 0 },
+            message: "Explain the result or purpose of the caching helper.",
+          },
+          {
+            target: { section: "summary", quote: "Results-driven team player." },
+            message: "Replace filler buzzwords with concrete value you bring to the role.",
+          },
+          {
+            target: { section: "honors", entry: 0 },
+            message: "Add one short clause describing why you won or the competition scale.",
+          },
+        ],
+      },
+      sampleResume,
+    );
+
+    expect(pass).toEqual({
+      status: "ok",
+      suggestions: [
+        {
+          target: { section: "experience", entry: 0, bullet: 0 },
+          message: "Add a concrete metric such as throughput or latency reduction.",
+        },
+        {
+          target: { section: "projects", entry: 0, bullet: 0 },
+          message: "Explain the result or purpose of the caching helper.",
+        },
+        {
+          target: { section: "summary", quote: "Results-driven team player." },
+          message: "Replace filler buzzwords with concrete value you bring to the role.",
+        },
+        {
+          target: { section: "honors", entry: 0 },
+          message: "Add one short clause describing why you won or the competition scale.",
+        },
+      ],
+    });
+  });
+
+  it("drops out-of-bounds targets, invalid sections, empty messages, and caps Suggestions at 2 per item", () => {
+    const pass = parseSuggestionPass(
+      {
+        status: "ok",
+        suggestions: [
+          { target: { section: "education", entry: 0, bullet: 0 }, message: "Should be ignored." },
+          { target: { section: "experience", entry: 9, bullet: 0 }, message: "Out of bounds entry." },
+          { target: { section: "experience", entry: 0, bullet: 4 }, message: "Out of bounds bullet." },
+          { target: { section: "honors", entry: 3 }, message: "Out of bounds honor." },
+          { target: { section: "experience", entry: 0, bullet: 0 }, message: "   " },
+          { target: { section: "experience", entry: 0, bullet: 0 }, message: "First suggestion." },
+          { target: { section: "experience", entry: 0, bullet: 0 }, message: "Second suggestion." },
+          { target: { section: "experience", entry: 0, bullet: 0 }, message: "Third suggestion exceeds cap." },
+        ],
+      },
+      sampleResume,
+    );
+
+    expect(pass.suggestions).toEqual([
+      { target: { section: "experience", entry: 0, bullet: 0 }, message: "First suggestion." },
+      { target: { section: "experience", entry: 0, bullet: 0 }, message: "Second suggestion." },
+    ]);
+  });
+
+  it("drops unmatched non-empty Summary quotes while allowing empty quotes for missing whole-paragraph elements", () => {
+    const pass = parseSuggestionPass(
+      {
+        status: "ok",
+        suggestions: [
+          {
+            target: { section: "summary", quote: "Nonexistent sentence." },
+            message: "Should be dropped because the quote is not in the Professional Summary.",
+          },
+          {
+            target: { section: "summary", quote: "" },
+            message: "Add the Value part of Who, What, Value.",
+          },
+        ],
+      },
+      sampleResume,
+    );
+
+    expect(pass.suggestions).toEqual([
+      {
+        target: { section: "summary", quote: "" },
+        message: "Add the Value part of Who, What, Value.",
+      },
+    ]);
+  });
+
+  it("returns an empty list for unavailable status and throws on unknown status", () => {
+    expect(parseSuggestionPass({ status: "unavailable", suggestions: [] }, sampleResume)).toEqual({
+      status: "unavailable",
+      suggestions: [],
+    });
+    expect(() => parseSuggestionPass({ status: "partial", suggestions: [] }, sampleResume)).toThrow(
+      InvalidResumeJsonError,
+    );
   });
 });

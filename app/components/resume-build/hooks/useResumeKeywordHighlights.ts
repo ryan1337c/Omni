@@ -14,20 +14,35 @@ import {
 
 const KEYWORD_HIGHLIGHT = "resume-keyword";
 const BULLET_HIGHLIGHT = "resume-demonstrating-bullet";
-const PLACEMENT_SELECTOR = "[data-placement-section]";
-const BULLET_SELECTOR = "[data-bullet-index]";
+export const PLACEMENT_SELECTOR = "[data-placement-section]";
+export const BULLET_SELECTOR = "[data-bullet-index]";
 const ENTRY_SECTIONS = new Set<string>(PLACEMENT_ENTRY_SECTIONS);
 const WHOLE_SECTIONS = new Set<string>(WHOLE_SECTION_PLACEMENTS);
 
-type HighlightRegistry = {
+export type HighlightRegistry = {
   set: (name: string, highlight: Highlight) => void;
   delete: (name: string) => void;
 };
 
-function highlightRegistry(): HighlightRegistry | null {
+export function highlightRegistry(): HighlightRegistry | null {
   if (typeof CSS === "undefined" || typeof Highlight === "undefined") return null;
   const registry = (CSS as unknown as { highlights?: HighlightRegistry }).highlights;
   return registry ?? null;
+}
+
+/** A higher `priority` paints over a lower one where ranges overlap. */
+export function paintHighlight(registry: HighlightRegistry, name: string, ranges: Range[], priority: number) {
+  if (ranges.length === 0) {
+    registry.delete(name);
+    return;
+  }
+  try {
+    const highlight = new Highlight(...ranges);
+    highlight.priority = priority;
+    registry.set(name, highlight);
+  } catch {
+    registry.delete(name);
+  }
 }
 
 /** Marks an element as one Placement, so its text is highlighted with that Placement's keywords. */
@@ -42,7 +57,7 @@ export function bulletProps(bullet: number) {
   return { "data-bullet-index": bullet };
 }
 
-function placementOf(node: Node): PlacementSource | null {
+export function placementOf(node: Node): PlacementSource | null {
   const element = node.parentElement?.closest<HTMLElement>(PLACEMENT_SELECTOR);
   if (!element) return null;
   const section = element.dataset.placementSection ?? "";
@@ -105,21 +120,6 @@ function collectBulletRanges(root: HTMLElement, highlights: ResumeHighlights): R
   return ranges;
 }
 
-/** A higher `priority` paints over a lower one where ranges overlap. */
-function paint(registry: HighlightRegistry, name: string, ranges: Range[], priority: number) {
-  if (ranges.length === 0) {
-    registry.delete(name);
-    return;
-  }
-  try {
-    const highlight = new Highlight(...ranges);
-    highlight.priority = priority;
-    registry.set(name, highlight);
-  } catch {
-    registry.delete(name);
-  }
-}
-
 /**
  * Paints matched keywords, and Bullets that demonstrate a Soft Skill, inside the resume page without
  * touching the editable text. `results` describe `scoredResume`; `resume` is the one on screen, and
@@ -146,8 +146,8 @@ export function useResumeKeywordHighlights(
     }
 
     const highlights = resumeHighlights(results, scoredResume, resume);
-    paint(registry, BULLET_HIGHLIGHT, collectBulletRanges(root, highlights), 0);
-    paint(registry, KEYWORD_HIGHLIGHT, collectKeywordRanges(root, highlights), 1);
+    paintHighlight(registry, BULLET_HIGHLIGHT, collectBulletRanges(root, highlights), 0);
+    paintHighlight(registry, KEYWORD_HIGHLIGHT, collectKeywordRanges(root, highlights), 1);
     return clear;
   }, [rootRef, results, scoredResume, resume]);
 }

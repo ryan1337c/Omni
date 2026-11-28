@@ -164,10 +164,45 @@ export type ResumeHeader = {
     scoredBy: "jev" | "keyword";
   };
 
+  /** Sections eligible to receive Suggestions. */
+  export const SUGGESTION_SECTIONS = [...WORK_HISTORY_SECTIONS, "summary", "honors"] as const;
+  export type SuggestionSection = (typeof SUGGESTION_SECTIONS)[number];
+
   /**
-   * `/api/generateResume` response. Scoring is attached after the model returns,
+   * Where one Suggestion points: an Experience or Projects Bullet, a Professional Summary
+   * sentence span (`quote` empty means the whole paragraph), or an Honor.
+   */
+  export type SuggestionTarget =
+    | BulletRef
+    | { section: "summary"; quote: string }
+    | { section: "honors"; entry: number };
+
+  export type ResumeSuggestion = {
+    target: SuggestionTarget;
+    /** Concise coaching telling the user what to improve and why. */
+    message: string;
+  };
+
+  /**
+   * One Suggestion critique pass over a Tailored Resume.
+   * `status: "unavailable"` means the critique call failed; the resume and Match Score still load.
+   */
+  export type SuggestionPass = {
+    suggestions: ResumeSuggestion[];
+    status: "ok" | "unavailable";
+  };
+
+  /**
+   * `/api/generateResume` response. Scoring and Suggestions are attached after tailoring,
    * so `TailoredResumeResponse` (the parsed model payload) stays unchanged.
    */
   export type TailoredResumeResult = TailoredResumeResponse & {
     scoring: KeywordScoring;
+    suggestions: SuggestionPass;
+  };
+
+  /** `/api/scoreResume` response: refreshed Match Score evidence and Suggestion pass. */
+  export type ReanalyzeResult = {
+    scoring: KeywordScoring;
+    suggestions: SuggestionPass;
   };

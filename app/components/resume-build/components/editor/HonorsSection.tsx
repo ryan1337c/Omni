@@ -1,6 +1,7 @@
 import type { HonorEntry } from '@/lib/resume/schema';
 
 import type { ResumeEditorActions } from '../../hooks/useResumeEditor';
+import { honorProps } from '../../hooks/useResumeSuggestionHighlights';
 import EditableText from './EditableText';
 import { ResumeEntry, ResumeSection } from './ResumeSection';
 
@@ -33,7 +34,7 @@ export default function HonorsSection({ entries, actions }: HonorsSectionProps) 
             onRemove={() => actions.removeEntry('honors', index)}
             placement={{ section: 'honors' }}
           >
-            <p className="relative mt-[2pt] text-[10pt]">
+            <p className="relative mt-[2pt] text-[10pt]" {...honorProps(index)}>
               <span aria-hidden className="absolute -left-[0.1in] top-[4.5pt] h-[3pt] w-[3pt] rounded-full bg-black" />
               <EditableText value={entry.title} placeholder="Title" className="font-bold" onChange={edit('title')} />
               <span className={separatorClass(!!entry.title && !!entry.issuer)}>, </span>

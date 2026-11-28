@@ -1,4 +1,5 @@
 import { alternativesKey, isSemanticKeyword, KEYWORD_CATEGORIES } from "./keywordMatch";
+import { MAX_SUGGESTION_MESSAGE_LENGTH, MAX_SUGGESTIONS_PER_ITEM } from "./resumeRules";
 import {
   DEFAULT_SECTION_ORDER,
   PLACEMENT_ENTRY_SECTIONS,
@@ -18,8 +19,11 @@ import {
   type ProjectEntry,
   type ResumeContent,
   type ResumeHeader,
+  type ResumeSuggestion,
   type SectionId,
   type SkillEntry,
+  type SuggestionPass,
+  type SuggestionTarget,
   type TailoredResumeResponse,
   type WholeSectionPlacement,
 } from "./schema";
@@ -403,4 +407,84 @@ export function parseTailoredResponse(input: unknown): TailoredResumeResponse {
     resume: parseResumeContent(obj.resume),
     keywords: parseKeywords(obj.keywords),
   };
+}
+
+function isNonNegativeInt(value: unknown): value is number {
+  return typeof value === "number" && Number.isInteger(value) && value >= 0;
+}
+
+function suggestionItemKey(target: SuggestionTarget): string {
+  if (target.section === "summary") return "summary";
+  if (target.section === "honors") return `honors:${target.entry}`;
+  return `${target.section}:${target.entry}:${target.bullet}`;
+}
+
+function parseSuggestionTarget(value: unknown, resume: ResumeContent): SuggestionTarget | null {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) return null;
+  const obj = value as Record<string, unknown>;
+  const section = obj.section;
+
+  if (section === "summary") {
+    if (!resume.summary.trim()) return null;
+    const rawQuote = asString(obj.quote, MAX_SUMMARY);
+    // An explicit empty quote targets missing whole-paragraph elements; a non-empty quote must exist verbatim.
+    if (rawQuote && !resume.summary.includes(rawQuote)) return null;
+    return { section: "summary", quote: rawQuote };
+  }
+
+  if (section === "honors") {
+    if (!isNonNegativeInt(obj.entry) || obj.entry >= resume.honors.length) return null;
+    return { section: "honors", entry: obj.entry };
+  }
+
+  if (section === "experience" || section === "projects") {
+    if (!isNonNegativeInt(obj.entry) || !isNonNegativeInt(obj.bullet)) return null;
+    const bulletText = resume[section][obj.entry]?.bullets[obj.bullet];
+    if (!bulletText || !bulletText.trim()) return null;
+    return { section, entry: obj.entry, bullet: obj.bullet };
+  }
+
+  return null;
+}
+
+/**
+ * Validate a Suggestion pass against `resume`. Invalid or out-of-bounds targets are
+ * dropped cleanly; each item is capped at `MAX_SUGGESTIONS_PER_ITEM` unique messages.
+ */
+export function parseSuggestionPass(value: unknown, resume: ResumeContent): SuggestionPass {
+  const obj = asObject(value, "suggestion pass");
+  if (obj.status !== "ok" && obj.status !== "unavailable") {
+    throw new InvalidResumeJsonError(`Expected suggestion status to be "ok" or "unavailable"`);
+  }
+  if (obj.status === "unavailable") {
+    return { status: "unavailable", suggestions: [] };
+  }
+  if (!Array.isArray(obj.suggestions)) {
+    throw new InvalidResumeJsonError("Expected suggestions to be an array");
+  }
+
+  const counts = new Map<string, number>();
+  const seen = new Set<string>();
+  const suggestions: ResumeSuggestion[] = [];
+
+  for (const item of obj.suggestions) {
+    if (item === null || typeof item !== "object" || Array.isArray(item)) continue;
+    const record = item as Record<string, unknown>;
+    const target = parseSuggestionTarget(record.target, resume);
+    const message = asString(record.message, MAX_SUGGESTION_MESSAGE_LENGTH);
+    if (!target || !message) continue;
+
+    const itemKey = suggestionItemKey(target);
+    const dedupeKey = `${itemKey}\0${message.toLowerCase()}`;
+    if (seen.has(dedupeKey)) continue;
+
+    const count = counts.get(itemKey) ?? 0;
+    if (count >= MAX_SUGGESTIONS_PER_ITEM) continue;
+
+    seen.add(dedupeKey);
+    counts.set(itemKey, count + 1);
+    suggestions.push({ target, message });
+  }
+
+  return { status: "ok", suggestions };
 }

@@ -111,3 +111,15 @@ An Explicit Skill that appears both in Work History and in a Skills Listing.
 **Depth Level**:
 How much practical use of an Explicit or Implied Skill the resume shows, judged separately for each Experience, Projects, or Education Entry it appears in. In order: Mentioned, Familiarity, Applied / Production. Applied / Production earns full credit. It is judged from what the work shows, never from job title, Duration, or a list of technologies alone. Soft Skills skip Familiarity: a Soft Skill is Applied / Production when a Bullet is a specific example of the trait, and Mentioned when it is only named or claimed, as in "strong communicator".
 _Avoid_: Proficiency, rubric level, seniority
+
+**Resume Rules**:
+The shared writing standards that govern tailoring and Suggestions: Bullet formula, strong accurate action verbs, concrete specifics and metrics, no unsupported filler, no repeated accomplishments, Who/What/Value Professional Summary, Honor context, and no widow lines.
+_Avoid_: Golden rules, prompt rules
+
+**Suggestion**:
+Advisory coaching attached to one Bullet, Honor, or Professional Summary sentence span when it falls short of the Resume Rules or lacks concrete specifics only the candidate can supply.
+_Avoid_: Tip, feedback, warning, issue
+
+**Widow**:
+A final wrapped line of a Bullet that covers less than one quarter of the line width.
+_Avoid_: Orphan, hanging line

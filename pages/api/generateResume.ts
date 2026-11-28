@@ -19,6 +19,7 @@ import {
     type CreditReservation,
 } from "@/lib/credits";
 import {
+    generateSuggestions,
     generateTailoredResume,
     InvalidResumeJsonError,
     scoreKeywords,
@@ -129,12 +130,14 @@ export default async function handler(
             jobTitle,
         });
 
-        // Scoring is its own step (SRP): this handler only attaches the result.
-        // Credits are already spent, and `scoreKeywords` falls back to literal
-        // matching when Jev is unavailable, so the paid resume is always delivered.
-        const scoring = await scoreKeywords(tailored.keywords, tailored.resume);
+        // Scoring and Suggestion critique run in parallel after tailoring:
+        // credits are already spent and neither throws, so the paid resume is always delivered.
+        const [scoring, suggestions] = await Promise.all([
+            scoreKeywords(tailored.keywords, tailored.resume),
+            generateSuggestions(tailored.resume),
+        ]);
 
-        return res.status(200).json({ ...tailored, scoring });
+        return res.status(200).json({ ...tailored, scoring, suggestions });
     } catch (error: any) {
         if (error instanceof InsufficientCreditsError || error instanceof ContextTooLongError) {
             return res.status(error.status).json(error.toResponseBody());

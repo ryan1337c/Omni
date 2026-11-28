@@ -2,11 +2,17 @@
 
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { KeywordMatchResult } from '@/lib/resume/keywordMatch';
-import { DEFAULT_SECTION_ORDER, type ResumeContent, type SectionId } from '@/lib/resume/schema';
+import { DEFAULT_SECTION_ORDER, type BulletRef, type ResumeContent, type SectionId } from '@/lib/resume/schema';
+import type { ActiveSuggestionsView, SuggestionItemTarget } from '@/lib/resume/suggestions';
 
 import { PAPER_HEIGHT_PX, PAPER_WIDTH_PX } from '../../constants';
 import type { ResumeEditorActions } from '../../hooks/useResumeEditor';
 import { useResumeKeywordHighlights } from '../../hooks/useResumeKeywordHighlights';
+import {
+  useResumeSuggestionHighlights,
+  useWidowBullets,
+} from '../../hooks/useResumeSuggestionHighlights';
+import { useSuggestionAnchor } from '../../hooks/useSuggestionAnchor';
 import EducationSection from './EducationSection';
 import ExperienceSection from './ExperienceSection';
 import HeaderSection from './HeaderSection';
@@ -14,7 +20,16 @@ import HonorsSection from './HonorsSection';
 import ProjectsSection from './ProjectsSection';
 import { SectionReorderProvider } from './SectionReorder';
 import SkillsSection from './SkillsSection';
+import SuggestionPopover from './SuggestionPopover';
 import SummarySection from './SummarySection';
+
+export type PaperSuggestionsProps = {
+  enabled: boolean;
+  active: ActiveSuggestionsView;
+  onEditingTargetChange: (target: SuggestionItemTarget | null) => void;
+  onWidowBulletsChange: (bullets: BulletRef[]) => void;
+  onDismiss: (dismissKey: string) => void;
+};
 
 type JakeResumePaperProps = {
   resume: ResumeContent;
@@ -23,20 +38,39 @@ type JakeResumePaperProps = {
   highlightResults: KeywordMatchResult[];
   /** The resume `highlightResults` were scored against; their Entry indexes point into it. */
   scoredResume: ResumeContent;
+  suggestions: PaperSuggestionsProps;
 };
 
 /**
  * Editable HTML copy of the Jake template on a US Letter page (0.5in margins, 11pt Computer Modern).
  * The page keeps its true size and is scaled down with a transform to fit narrower panels.
  */
-export default function JakeResumePaper({ resume, actions, highlightResults, scoredResume }: JakeResumePaperProps) {
+export default function JakeResumePaper({
+  resume,
+  actions,
+  highlightResults,
+  scoredResume,
+  suggestions,
+}: JakeResumePaperProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const paperRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
+  const [frameWidth, setFrameWidth] = useState(PAPER_WIDTH_PX);
   const [paperHeight, setPaperHeight] = useState(PAPER_HEIGHT_PX);
   const [summaryOpen, setSummaryOpen] = useState(resume.summary !== '');
 
   useResumeKeywordHighlights(paperRef, highlightResults, scoredResume, resume);
+  useWidowBullets(paperRef, resume, scale, paperHeight, suggestions.onWidowBulletsChange);
+  useResumeSuggestionHighlights(paperRef, suggestions.active, suggestions.enabled, resume);
+  const { activeAnchor, popoverHandlers } = useSuggestionAnchor(
+    frameRef,
+    paperRef,
+    suggestions.active,
+    suggestions.enabled,
+    resume,
+    scale,
+    suggestions.onEditingTargetChange,
+  );
 
   const visibleOrder = useMemo(() => {
     const visible: Record<SectionId, boolean> = {
@@ -74,6 +108,7 @@ export default function JakeResumePaper({ resume, actions, highlightResults, sco
 
     // offsetHeight ignores transforms, so this is the unscaled height of the content.
     const observer = new ResizeObserver(() => {
+      setFrameWidth(frame.clientWidth);
       setScale(Math.min(1, frame.clientWidth / PAPER_WIDTH_PX));
       setPaperHeight(paper.offsetHeight);
     });
@@ -86,7 +121,7 @@ export default function JakeResumePaper({ resume, actions, highlightResults, sco
 
   return (
     // The transform doesn't shrink the layout box, so the frame reserves the scaled height itself.
-    <div ref={frameRef} className="w-full" style={{ height: paperHeight * scale }}>
+    <div ref={frameRef} className="relative w-full" style={{ height: paperHeight * scale }}>
       <div
         ref={paperRef}
         className="jake-paper group/paper relative mx-auto origin-top-left bg-white p-[0.5in] shadow-lg ring-1 ring-black/5"
@@ -112,6 +147,16 @@ export default function JakeResumePaper({ resume, actions, highlightResults, sco
           </div>
         )}
       </div>
+
+      {suggestions.enabled && activeAnchor && (
+        <SuggestionPopover
+          anchor={activeAnchor}
+          frameWidth={frameWidth}
+          onDismiss={suggestions.onDismiss}
+          onPointerEnter={popoverHandlers.onPointerEnter}
+          onPointerLeave={popoverHandlers.onPointerLeave}
+        />
+      )}
     </div>
   );
 }

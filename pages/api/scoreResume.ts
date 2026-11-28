@@ -1,12 +1,15 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { requireUser } from "@/lib/requireUser";
 import {
+    generateSuggestions,
     InvalidResumeJsonError,
     parseKeywords,
     parseResumeContent,
+    parseSuggestionPass,
     scoreKeywords,
     type JdKeyword,
-    type KeywordScoring,
+    type PreviousSuggestions,
+    type ReanalyzeResult,
     type ResumeContent,
 } from "@/lib/resume";
 
@@ -20,45 +23,55 @@ export const config = {
             sizeLimit: "256kb",
         },
     },
-    // Jev times out at 15s. Stay above that so a slow call can still return
-    // its Mentioned fallback before the platform cuts the function off.
+    // Jev times out at 15s and Suggestion critique runs in parallel; stay above both.
     maxDuration: 30,
 };
 
 type ScoreResumeRequest = {
     resume: ResumeContent;
     keywords: JdKeyword[];
+    previous?: PreviousSuggestions;
 };
 
-/**
- * Turn the JSON body into the two values scoring needs.
- * Schema rules stay in the shared parsers (DIP); this function only
- * selects the fields this endpoint accepts (ISP).
- */
+function parsePreviousSuggestions(
+    previousResume: unknown,
+    previousSuggestions: unknown,
+): PreviousSuggestions | undefined {
+    if (!previousResume || !previousSuggestions) return undefined;
+    try {
+        const resume = parseResumeContent(previousResume);
+        const pass = parseSuggestionPass(previousSuggestions, resume);
+        return pass.status === "ok" ? { resume, pass } : undefined;
+    } catch {
+        return undefined;
+    }
+}
+
 function parseScoreResumeRequest(body: unknown): ScoreResumeRequest {
     const record =
         body !== null && typeof body === "object" && !Array.isArray(body)
-            ? (body as { resume?: unknown; keywords?: unknown })
+            ? (body as {
+                  resume?: unknown;
+                  keywords?: unknown;
+                  previousResume?: unknown;
+                  previousSuggestions?: unknown;
+              })
             : {};
 
     return {
         resume: parseResumeContent(record.resume),
         keywords: parseKeywords(record.keywords),
+        previous: parsePreviousSuggestions(record.previousResume, record.previousSuggestions),
     };
 }
 
 /**
- * Re-score a resume the caller already has.
- *
- * The handler authenticates, parses, and maps status codes (SRP).
- * Which scorer runs — Jev or the Mentioned fallback — stays inside
- * `scoreKeywords`, so a new scoring strategy does not change this route (OCP).
- * No credits: generation already paid, and one Jev call costs a fraction of a cent.
- * Response is `KeywordScoring` only, the slice re-analyze needs (ISP).
+ * Re-score an edited resume and refresh Suggestions for any modified or added items.
+ * No credits: initial tailoring already paid, and unchanged items stay cached.
  */
 export default async function handler(
     req: NextApiRequest,
-    res: NextApiResponse<ErrorBody | KeywordScoring>,
+    res: NextApiResponse<ErrorBody | ReanalyzeResult>,
 ) {
     if (req.method !== "POST") {
         return res.status(405).json({ error: "Method not allowed" });
@@ -70,9 +83,12 @@ export default async function handler(
     }
 
     try {
-        const { resume, keywords } = parseScoreResumeRequest(req.body);
-        const scoring = await scoreKeywords(keywords, resume);
-        return res.status(200).json(scoring);
+        const { resume, keywords, previous } = parseScoreResumeRequest(req.body);
+        const [scoring, suggestions] = await Promise.all([
+            scoreKeywords(keywords, resume),
+            generateSuggestions(resume, { previous }),
+        ]);
+        return res.status(200).json({ scoring, suggestions });
     } catch (error: unknown) {
         if (error instanceof InvalidResumeJsonError) {
             return res.status(400).json({ error: error.message });

@@ -11,9 +11,14 @@ export {
   parseKeywords,
   parseKeywordScoring,
   parseResumeContent,
+  parseSuggestionPass,
   parseTailoredResponse,
 } from "./parseResumeJson";
-export { DEFAULT_SECTION_ORDER, SECTION_TITLES } from "./schema";
+export {
+  DEFAULT_SECTION_ORDER,
+  SECTION_TITLES,
+  SUGGESTION_SECTIONS,
+} from "./schema";
 export type {
   BulletRef,
   EducationEntry,
@@ -28,14 +33,55 @@ export type {
   PlacementEvidence,
   PlacementSource,
   ProjectEntry,
+  ReanalyzeResult,
   ResumeContent,
   ResumeHeader,
+  ResumeSuggestion,
   SectionId,
   SkillEntry,
   SkillEvidence,
+  SuggestionPass,
+  SuggestionSection,
+  SuggestionTarget,
   TailoredResumeResponse,
   TailoredResumeResult,
 } from "./schema";
+export {
+  generateSuggestions,
+  buildSuggestionsSystemPrompt,
+  SUGGESTIONS_MODEL,
+  SUGGESTIONS_MAX_TOKENS,
+  SUGGESTIONS_EFFORT,
+  SUGGESTIONS_TIMEOUT_MS,
+  type GenerateSuggestionsOptions,
+  type PreviousSuggestions,
+} from "./generateSuggestions";
+export {
+  BULLET_CORE_RULES,
+  BULLET_METRICS_RULE,
+  BULLET_WRITING_RULES,
+  HONOR_CONTEXT_RULE,
+  MAX_SUGGESTION_MESSAGE_LENGTH,
+  MAX_SUGGESTIONS_PER_ITEM,
+  SUMMARY_WRITING_RULE,
+  WIDOW_LINE_MAX_RATIO,
+  WIDOW_LINE_RULE,
+  WIDOW_SUGGESTION_MESSAGE,
+} from "./resumeRules";
+export {
+  honorSnapshot,
+  isSameBulletRef,
+  isWidowLineRects,
+  resolveActiveSuggestions,
+  resolveSummarySpans,
+  suggestionDismissKey,
+  type ActiveSuggestion,
+  type ActiveSuggestionsView,
+  type LineRect,
+  type ResolveActiveSuggestionsOptions,
+  type SuggestionItemTarget,
+  type SummarySuggestionSpan,
+} from "./suggestions";
 export {
   generateTailoredResume,
   buildTailoredResumeSystemPrompt,

@@ -62,3 +62,21 @@ export function entryIdentity(resume: ResumeContent, source: EntrySource): strin
 export function entryState(resume: ResumeContent, source: EntrySource): Record<string, unknown> {
   return Object.fromEntries(pick(resume, source, "state") ?? []);
 }
+
+/**
+ * The scored Entry a live Entry corresponds to, matched by `entryIdentity` so added,
+ * removed, or reordered Entries keep their prior analysis. Null when ambiguous or renamed.
+ */
+export function scoredEntryOf(
+  live: EntrySource,
+  scored: ResumeContent,
+  liveResume: ResumeContent,
+): EntrySource | null {
+  const identity = entryIdentity(liveResume, live);
+  if (identity === undefined) return null;
+  if (entryIdentity(scored, live) === identity) return live;
+  const matches = scored[live.section]
+    .map((_, entry) => ({ section: live.section, entry }))
+    .filter((candidate) => entryIdentity(scored, candidate) === identity);
+  return matches.length === 1 ? matches[0] : null;
+}

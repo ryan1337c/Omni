@@ -7,12 +7,13 @@ import {
   scoreKeywordEvidence,
   type ResumeScore,
 } from "@/lib/resume/keywordMatch";
-import { parseKeywordScoring } from "@/lib/resume/parseResumeJson";
+import { parseKeywordScoring, parseSuggestionPass } from "@/lib/resume/parseResumeJson";
 import type {
   JdKeyword,
   KeywordEvidence,
   KeywordScoring,
   ResumeContent,
+  SuggestionPass,
   TailoredResumeResult,
 } from "@/lib/resume/schema";
 
@@ -20,11 +21,12 @@ import { scoreResumeRequest, type ScoreResume } from "../api";
 
 export type KeywordScoringView = {
   analysis: ResumeScore;
-  /** True when `resume` is not the object the current evidence was scored against. */
+  suggestions: SuggestionPass;
+  /** True when `resume` is not the object the current analysis describes. */
   isStale: boolean;
   isScoring: boolean;
   scoredBy: KeywordScoring["scoredBy"];
-  /** The resume `analysis` describes; Placement Entry indexes point into it. */
+  /** The resume `analysis` and `suggestions` describe; Entry indexes point into it. */
   scoredResume: ResumeContent;
   reanalyze: () => Promise<void>;
 };
@@ -45,6 +47,14 @@ function initialScoring(tailored: TailoredResumeResult): KeywordScoring {
   }
 }
 
+function initialSuggestions(tailored: TailoredResumeResult): SuggestionPass {
+  try {
+    return parseSuggestionPass(tailored.suggestions, tailored.resume);
+  } catch {
+    return { status: "unavailable", suggestions: [] };
+  }
+}
+
 /**
  * Evidence that `scoreKeywordEvidence` can aggregate. A bad pass falls back to
  * Mentioned / Absent rather than throwing into the results view.
@@ -59,12 +69,7 @@ function evidenceForKeywords(
 }
 
 /**
- * Last Depth Level pass for the resume on screen, refreshed only when the user asks.
- *
- * Each piece changes on its own (SRP):
- * - this hook stores one pass and whether it still describes `resume`
- * - `requestScore` is the only network call (DIP: the default is `scoreResumeRequest`)
- * - `scoreKeywordEvidence` turns evidence into the score the panel renders
+ * Last Depth Level and Suggestion pass for the resume on screen, refreshed only when the user asks.
  *
  * Edits do not re-score. `isStale` compares object identity because the editor
  * returns a new resume on every change and keeps the same object otherwise.
@@ -77,6 +82,7 @@ export function useKeywordScoring(
 ): KeywordScoringView {
   // One object so `evidence` and `scoredBy` always come from the same pass.
   const [scoring, setScoring] = useState(() => initialScoring(tailored));
+  const [suggestions, setSuggestions] = useState(() => initialSuggestions(tailored));
   // Generate scored `tailored.resume`. The editor starts from that same object.
   const [scoredResume, setScoredResume] = useState<ResumeContent>(tailored.resume);
   const [isScoring, setIsScoring] = useState(false);
@@ -91,8 +97,12 @@ export function useKeywordScoring(
     const snapshot = resume;
 
     try {
-      const next = await requestScore(snapshot, tailored.keywords);
-      setScoring(next);
+      const next = await requestScore(snapshot, tailored.keywords, {
+        previousResume: scoredResume,
+        previousSuggestions: suggestions,
+      });
+      setScoring(next.scoring);
+      setSuggestions(next.suggestions);
       setScoredResume(snapshot);
     } catch (error) {
       console.error("Keyword scoring failed:", error);
@@ -102,7 +112,7 @@ export function useKeywordScoring(
       inFlight.current = false;
       setIsScoring(false);
     }
-  }, [onError, requestScore, resume, tailored.keywords]);
+  }, [onError, requestScore, resume, scoredResume, suggestions, tailored.keywords]);
 
   const evidence = useMemo(
     () => evidenceForKeywords(tailored.keywords, scoring.evidence, scoredResume),
@@ -117,6 +127,7 @@ export function useKeywordScoring(
 
   return {
     analysis,
+    suggestions,
     isStale: resume !== scoredResume,
     isScoring,
     scoredBy: scoring.scoredBy,
