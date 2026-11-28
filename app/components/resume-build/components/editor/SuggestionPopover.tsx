@@ -49,6 +49,13 @@ export default function SuggestionPopover({
   }, [anchor, frameWidth]);
 
   const heading = anchor.suggestions.length > 1 ? "Suggestions" : "Suggestion";
+  const dismissLabel = anchor.suggestions.length > 1 ? "Dismiss suggestions" : "Dismiss suggestion";
+
+  const dismissAll = () => {
+    for (const suggestion of anchor.suggestions) {
+      onDismiss(suggestion.dismissKey);
+    }
+  };
 
   return (
     <div
@@ -59,37 +66,37 @@ export default function SuggestionPopover({
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
       style={{ top: placement.top, left: placement.left }}
-      className="absolute z-30 w-80 max-w-[calc(100%-1rem)] rounded-lg border border-amber-300 bg-white p-3 font-sans text-left text-xs leading-relaxed text-slate-700 shadow-lg ring-1 ring-black/5 dark:border-amber-500/40 dark:bg-slate-900 dark:text-slate-200"
+      className="absolute z-30 w-80 max-w-[min(20rem,calc(100%-1rem))] rounded-lg border border-amber-300 bg-white p-3 font-sans text-left text-xs leading-relaxed text-slate-700 shadow-lg ring-1 ring-black/5 dark:border-amber-500/40 dark:bg-slate-900 dark:text-slate-200"
     >
-      <div className="mb-1.5 flex items-center justify-between gap-2">
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-300">
-          <span className="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden />
+      <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span className="inline-flex min-w-0 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-300">
+          <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-amber-500" aria-hidden />
           {heading}
         </span>
-        {anchor.pinned && (
-          <span className="text-[10px] font-medium text-slate-400 dark:text-slate-500">
-            Esc to hide
-          </span>
-        )}
+        <div className="ml-auto flex flex-shrink-0 items-center gap-1.5">
+          {anchor.pinned && (
+            <span className="text-[10px] font-medium text-slate-400 dark:text-slate-500">Esc to hide</span>
+          )}
+          <button
+            type="button"
+            onClick={dismissAll}
+            title={dismissLabel}
+            aria-label={dismissLabel}
+            className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-slate-500 transition-colors hover:bg-amber-50 hover:text-amber-900 dark:text-slate-400 dark:hover:bg-amber-500/15 dark:hover:text-amber-200"
+          >
+            <FiX className="h-3 w-3" aria-hidden />
+            Dismiss
+          </button>
+        </div>
       </div>
 
       <ul className="space-y-2">
         {anchor.suggestions.map((suggestion) => (
           <li
             key={suggestion.dismissKey}
-            className="flex items-start justify-between gap-2 border-t border-slate-100 pt-2 first:border-t-0 first:pt-0 dark:border-slate-800"
+            className="border-t border-slate-100 pt-2 first:border-t-0 first:pt-0 dark:border-slate-800"
           >
-            <p className="min-w-0 flex-1 text-slate-700 dark:text-slate-200">{suggestion.message}</p>
-            <button
-              type="button"
-              onClick={() => onDismiss(suggestion.dismissKey)}
-              title="Dismiss suggestion"
-              aria-label="Dismiss suggestion"
-              className="mt-0.5 inline-flex flex-shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-slate-500 transition-colors hover:bg-amber-50 hover:text-amber-900 dark:text-slate-400 dark:hover:bg-amber-500/15 dark:hover:text-amber-200"
-            >
-              <FiX className="h-3 w-3" aria-hidden />
-              Dismiss
-            </button>
+            <p className="text-slate-700 dark:text-slate-200">{suggestion.message}</p>
           </li>
         ))}
       </ul>
