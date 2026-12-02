@@ -102,7 +102,7 @@ const Header = () => {
   };
 
   const mobileItem =
-    'flex items-center gap-3 w-full px-4 py-3 rounded-md font-semibold transition-colors duration-200 text-slate-700 hover:bg-slate-100 hover:text-violet-700 dark:text-gray-300 dark:hover:text-white dark:hover:bg-slate-700/50';
+    'flex items-center gap-3 w-full px-4 py-3 rounded-md font-semibold transition-colors duration-200 text-slate-700 hover:bg-slate-100 hover:text-[#EE6B44] dark:text-gray-300 dark:hover:text-white dark:hover:bg-slate-700/50';
 
   return (
     <header className="fixed top-0 left-0 w-full z-50 backdrop-blur-md bg-landingPageLight/80 border-b border-black/5 text-slate-800 dark:bg-[#1e293b]/80 dark:border-white/10 dark:text-gray-300 animate-fade-in">
@@ -129,7 +129,7 @@ const Header = () => {
               key={link.href}
               href={link.href}
               onClick={(event) => handleNavClick(event, link.href)}
-              className="whitespace-nowrap transition-colors duration-300 hover:text-violet-600 dark:hover:text-white"
+              className="whitespace-nowrap transition-colors duration-300 hover:text-[#EE6B44] dark:hover:text-white"
             >
               {link.label}
             </Link>

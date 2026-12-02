@@ -7,6 +7,7 @@ import {
   BULLET_WRITING_RULES,
   HONOR_CONTEXT_RULE,
   MAX_SUGGESTIONS_PER_ITEM,
+  SUGGESTIONS_ENABLED,
   SUMMARY_WRITING_RULE,
 } from "./resumeRules";
 import {
@@ -270,6 +271,10 @@ export async function generateSuggestions(
   resume: ResumeContent,
   options: GenerateSuggestionsOptions = {},
 ): Promise<SuggestionPass> {
+  if (!SUGGESTIONS_ENABLED) {
+    return { status: "ok", suggestions: [] };
+  }
+
   const plan = partitionCritiqueTargets(resume, options.previous);
   const nothingToEvaluate =
     plan.bulletsToCritique.length === 0 &&

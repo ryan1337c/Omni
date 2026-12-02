@@ -5,6 +5,7 @@ import QuizTile from './bento/QuizTile';
 import UploadTile from './bento/UploadTile';
 import VibeTile from './bento/VibeTile';
 import PencilUnderline from './PencilUnderline';
+import { heroFraunces } from './heroFonts';
 import TiltGrid from './bento/TiltGrid';
 
 // Features bento grid with a solid heading above it.
@@ -16,12 +17,12 @@ import TiltGrid from './bento/TiltGrid';
 const Bento = () => (
   <section id="features" className="scroll-mt-24 w-full px-4 pb-12 pt-14 sm:px-6 sm:pb-16 sm:pt-16">
     <header className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-500 dark:text-indigo-400">
+      <p className={`${heroFraunces.className} text-xs font-medium italic uppercase tracking-[0.16em] text-[#F28F72] dark:text-indigo-400 [font-variation-settings:'opsz'_72,'SOFT'_50,'WONK'_1]`}>
         Everything in one place
       </p>
-      <h2 className="mt-3 text-4xl font-bold tracking-tight text-[#0f172a] sm:text-5xl dark:text-white">
+      <h2 className={`${heroFraunces.className} mt-3 text-4xl font-medium leading-[0.95] tracking-[-0.025em] text-[#0f172a] sm:text-5xl dark:text-white [font-variation-settings:'opsz'_144,'SOFT'_50,'WONK'_0]`}>
         Discover what&apos;s{' '}
-        <PencilUnderline className="font-serif italic font-normal text-[#6366f1] dark:text-[#818cf8]">
+        <PencilUnderline className="italic font-medium text-[#F28F72] dark:text-[#818cf8] [font-variation-settings:'opsz'_144,'SOFT'_30,'WONK'_1]">
           possible
         </PencilUnderline>
       </h2>

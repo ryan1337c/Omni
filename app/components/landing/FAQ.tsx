@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { ChevronRight, Plus } from 'lucide-react';
+import { heroFraunces } from './heroFonts';
 
 type QA = { q: string; a: string };
 type Category = { id: string; label: string; items: QA[] };
@@ -132,7 +133,7 @@ const FAQ = () => {
           <div className="mx-auto max-w-3xl text-center">
             <h2
               id="faq-title"
-              className="text-4xl font-semibold tracking-tight text-[#0f172a] dark:text-white sm:text-5xl"
+              className={`${heroFraunces.className} text-4xl font-medium leading-[0.95] tracking-[-0.025em] text-[#0f172a] dark:text-white sm:text-5xl [font-variation-settings:'opsz'_144,'SOFT'_50,'WONK'_0]`}
             >
               Frequently asked questions
             </h2>

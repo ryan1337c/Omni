@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { generateSuggestions } from "./generateSuggestions";
 import { parseResumeContent } from "./parseResumeJson";
+import { SUGGESTIONS_ENABLED } from "./resumeRules";
 import type { ResumeContent, SuggestionPass } from "./schema";
 
 function sampleResume(): ResumeContent {
@@ -58,7 +59,7 @@ function fakeAnthropicClient(
   };
 }
 
-describe("generateSuggestions", () => {
+describe.skipIf(!SUGGESTIONS_ENABLED)("generateSuggestions", () => {
   it("parses structured Suggestions across Experience, Projects, Summary, and Honors", async () => {
     const resume = sampleResume();
     const { client, create } = fakeAnthropicClient({

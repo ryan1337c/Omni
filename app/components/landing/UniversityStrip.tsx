@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import PencilUnderline from './PencilUnderline';
+import { heroFraunces } from './heroFonts';
 
 type University = { name: string; src?: string; width?: number; height: number };
 
@@ -49,9 +50,9 @@ const UniversityStrip = () => (
   >
     <div className="flex items-center gap-4 sm:gap-8 max-w-3xl mx-auto px-6">
       <span className="h-px flex-1 bg-slate-300 dark:bg-white/15" />
-      <h2 className="text-sm sm:text-base font-medium italic text-center text-slate-600 dark:text-slate-300">
+      <h2 className={`${heroFraunces.className} text-[1.125rem] font-medium leading-[1.15] tracking-[-0.02em] text-center text-slate-600 dark:text-slate-300 [font-variation-settings:'opsz'_72,'SOFT'_50,'WONK'_0]`}>
         Trusted by students from{' '}
-        <PencilUnderline straight>Top Universities</PencilUnderline>
+        <PencilUnderline className="italic font-medium text-[#F28F72] dark:text-indigo-400 [font-variation-settings:'opsz'_72,'SOFT'_30,'WONK'_1]" straight>Top Universities</PencilUnderline>
       </h2>
       <span className="h-px flex-1 bg-slate-300 dark:bg-white/15" />
     </div>

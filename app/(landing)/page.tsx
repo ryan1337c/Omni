@@ -10,6 +10,7 @@ import Hero from '../components/landing/Hero';
 import UniversityStrip from '../components/landing/UniversityStrip';
 import Bento from '../components/landing/Bento';
 import FAQ from '../components/landing/FAQ';
+import { heroFraunces } from '../components/landing/heroFonts';
 
 
 export default function Home() {
@@ -113,8 +114,8 @@ export default function Home() {
           {/* --- Hero Video Section --- */}
           <section id="demo" ref={setDemoSectionRef} className="scroll-mt-24 w-full flex flex-col items-center py-16 px-4">
             <div className={`flex flex-col items-center text-center ${heroVideoSectionSeen ? 'transition-none' : 'transition-opacity duration-1000 ease-in'} ${demoRevealed ? 'opacity-100' : 'opacity-0'}`}>
-              <h2 className="mb-10 text-4xl font-bold tracking-tight text-[#0f172a] sm:text-5xl dark:text-white">
-                See Omni{' '}
+              <h2 className="mb-10 text-4xl leading-[0.95] text-[#0f172a] sm:text-5xl dark:text-white">
+                <span className={`${heroFraunces.className} font-medium tracking-[-0.025em] [font-variation-settings:'opsz'_144,'SOFT'_50,'WONK'_0]`}>See Omni</span>{' '}
                 {/* Play-button chip set into the title (same palette as the hero orb); also starts the video.
                     On hover the play icon follows the cursor left/right, staying inside the pill. */}
                 <button
@@ -127,16 +128,17 @@ export default function Home() {
                   }}
                   onPointerLeave={(e) => e.currentTarget.style.setProperty('--px', '0')}
                   aria-label="Play the demo video"
-                  className="group relative mx-1 inline-flex h-[0.9em] w-[1.6em] translate-y-[-0.06em] items-center justify-center rounded-full bg-[#4F46E5] align-middle shadow-[0_6px_18px_-4px_rgba(79,70,229,0.55)] ring-1 ring-black/5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-500 dark:bg-[#6366F1] dark:shadow-[0_6px_18px_-4px_rgba(99,102,241,0.7)] dark:ring-white/10 dark:focus-visible:outline-indigo-400"
+                  className="group relative mx-1 inline-flex h-[0.9em] w-[1.6em] translate-y-[-0.06em] items-center justify-center rounded-full bg-[#EE6B44] align-middle shadow-[0_6px_18px_-4px_rgba(238,107,68,0.55)] ring-1 ring-[#F9B8A0] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F28F72] dark:bg-[#6366F1] dark:shadow-[0_6px_18px_-4px_rgba(99,102,241,0.7)] dark:ring-white/10 dark:focus-visible:outline-indigo-400"
                 >
                   <FaPlay
                     aria-hidden="true"
                     className="relative ml-[0.06em] h-[0.36em] w-[0.36em] text-white drop-shadow-sm transition-transform duration-300 ease-out [transform:translateX(calc(var(--px,0)*0.4em))] motion-reduce:[transform:none]"
                   />                </button>{' '}
-                in action              </h2>
+                <span className={`${heroFraunces.className} font-medium tracking-[-0.025em] [font-variation-settings:'opsz'_144,'SOFT'_50,'WONK'_0]`}>in action</span>
+              </h2>
             </div>
             <div className={`w-full max-w-5xl rounded-2xl overflow-hidden ${heroVideoSectionSeen ? 'transition-none' : 'transition-all duration-1000 ease-in-out'} ${demoRevealed ? 'opacity-100 transform-none' : 'opacity-0 translate-y-10'}
-                dark:shadow-[0_0_35px_5px_rgba(99,102,241,0.2)] shadow-[0_0_35px_5px_rgba(139,92,246,0.2)]
+                dark:shadow-[0_0_35px_5px_rgba(99,102,241,0.2)] shadow-[0_0_35px_5px_rgba(242,143,114,0.32)]
             `}>
               <div className="relative w-full aspect-video">
                 {!isPlaying && (
@@ -165,12 +167,12 @@ export default function Home() {
         
         {/* --- Unified AI Core Section  --- */}
         <div ref={coreRef} className="w-full flex flex-col items-center pt-10 pb-16 px-4">
-          <h2 className={`mb-10 pb-1 text-center text-4xl font-semibold tracking-tight sm:text-5xl bg-gradient-to-r from-[#4338ca] via-[#4F46E5] to-[#6366F1] bg-clip-text text-transparent dark:from-[#a5b4fc] dark:via-[#818cf8] dark:to-[#6366F1] transition-opacity duration-1000 ease-in ${coreInView ? 'opacity-100' : 'opacity-0'}`}>
-            One interface.{' '}<span className="font-serif font-normal italic pr-1">Many minds.</span>
+          <h2 className={`${heroFraunces.className} mb-10 pb-1 text-center text-4xl font-medium leading-[0.95] tracking-[-0.025em] sm:text-5xl text-[#F28F72] dark:bg-gradient-to-r dark:from-[#a5b4fc] dark:via-[#818cf8] dark:to-[#6366F1] dark:bg-clip-text dark:text-transparent transition-opacity duration-1000 ease-in [font-variation-settings:'opsz'_144,'SOFT'_50,'WONK'_0] ${coreInView ? 'opacity-100' : 'opacity-0'}`}>
+            One interface.{' '}<span className="italic font-medium pr-1 [font-variation-settings:'opsz'_144,'SOFT'_30,'WONK'_1]">Many minds.</span>
           </h2>
           <div className={`
             w-full max-w-6xl p-3 rounded-2xl
-            dark:bg-black/30 dark:border-indigo-500/30 dark:shadow-[0_0_25px_3px_rgba(99,102,241,0.25)] bg-white/50 border border-violet-300 shadow-[0_0_25px_3px_rgba(139,92,246,0.25)]}
+            dark:bg-black/30 dark:border-indigo-500/30 dark:shadow-[0_0_25px_3px_rgba(99,102,241,0.25)] bg-white/50 border border-[#F9B8A0] shadow-[0_0_25px_3px_rgba(242,143,114,0.28)]}
             transition-all duration-1000 ease-in-out
             ${coreInView ? 'opacity-100 transform-none' : 'opacity-0 translate-y-10'}
           `}>
@@ -180,7 +182,7 @@ export default function Home() {
 
         {/* --- Testimonies Section  --- */}
         <div ref={testimoniesRef} className="w-full flex flex-col items-center mb-20 py-10 px-4">
-          <h2 className={`mb-6 text-center text-4xl font-semibold tracking-tight text-[#0f172a] sm:text-5xl dark:text-white transition-opacity duration-1000 ease-in ${testimoniesInView ? 'opacity-100' : 'opacity-0'}`}>
+          <h2 className={`${heroFraunces.className} mb-6 text-center text-4xl font-medium leading-[0.95] tracking-[-0.025em] text-[#0f172a] sm:text-5xl dark:text-white transition-opacity duration-1000 ease-in [font-variation-settings:'opsz'_144,'SOFT'_50,'WONK'_0] ${testimoniesInView ? 'opacity-100' : 'opacity-0'}`}>
             Testimonials
           </h2>
           <div className={`flex items-center gap-1 mb-10 transition-all delay-200 duration-1000 ease-in-out ${testimoniesInView ? 'opacity-100 transform-none' : 'opacity-0 translate-y-10'}`}>

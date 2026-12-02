@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { FiLoader, FiRefreshCw } from 'react-icons/fi';
 import { resolveCategory, type RequirementResult, type ResumeScore } from '@/lib/resume/keywordMatch';
+import { SUGGESTIONS_ENABLED } from '@/lib/resume/resumeRules';
 import type { KeywordCategory, KeywordScoring, ResumeContent, SuggestionPass } from '@/lib/resume/schema';
 
 import { KEYWORD_GROUPS, SCORE_RING_COLORS } from '../../constants';
@@ -217,6 +218,7 @@ export default function AnalysisPanel({
           />
         </div>
 
+        {SUGGESTIONS_ENABLED && (
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
@@ -248,6 +250,7 @@ export default function AnalysisPanel({
             tone="amber"
           />
         </div>
+        )}
       </div>
 
       <Legend variant={isKeywordFallback ? 'match' : 'depth'} />

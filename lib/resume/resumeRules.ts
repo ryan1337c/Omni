@@ -3,6 +3,9 @@
  * DOM widow-line detection so every check enforces the same standards.
  */
 
+/** Off so tailoring does not make a second model call for Suggestions. */
+export const SUGGESTIONS_ENABLED = false;
+
 export const MAX_SUGGESTIONS_PER_ITEM = 2;
 export const MAX_SUGGESTION_MESSAGE_LENGTH = 300;
 /** A hanging final line narrower than 1/4 of the Bullet width is a widow. */

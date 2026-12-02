@@ -6,6 +6,7 @@ import { BsChatDots, BsStickies, BsPatchQuestion, BsImage, BsFileText } from 're
 import type { IconType } from 'react-icons';
 import { RainbowButton } from '@/components/ui/rainbow-button';
 import icon from '@/public/omni-logo.png';
+import { heroDmSans, heroFraunces } from './heroFonts';
 
 type OrbitItem = { label: string; icon: IconType; color: string };
 
@@ -22,8 +23,8 @@ const ORBIT_RADIUS = 190;
 const HeroOrb = () => (
   <div className="relative w-[540px] h-[470px] grid place-items-center" aria-hidden>
     <div className="absolute w-[430px] h-[430px] rounded-full blur-3xl bg-gradient-to-br from-[#ffb59e]/70 via-[#ff9bc3]/50 to-[#c6b4ff]/70 dark:from-indigo-500/30 dark:via-indigo-500/25 dark:to-indigo-600/20" />
-    <div className="absolute w-[380px] h-[380px] rounded-full border border-dashed border-violet-400/50 dark:border-white/20" />
-    <div className="absolute w-[250px] h-[250px] rounded-full border border-violet-300/50 dark:border-white/10" />
+    <div className="absolute w-[380px] h-[380px] rounded-full border-2 border-dashed border-violet-400/80 dark:border-white/20" />
+    <div className="absolute w-[250px] h-[250px] rounded-full border-2 border-violet-300/80 dark:border-white/10" />
 
     {/* Two small dots on the inner ring */}
     <div className="hero-orbit-rev absolute w-[250px] h-[250px]">
@@ -72,14 +73,14 @@ const Hero = ({ onWatchDemo }: { onWatchDemo?: () => void }) => {
         {/* Copy */}
         <div className="min-w-0 flex flex-col items-center text-center lg:items-start lg:text-left animate-fade-in">
           <h1
-            className="text-[clamp(4.5rem,13vw,8rem)] font-semibold leading-none pb-2 tracking-[0.01em] -mr-[0.01em] lg:-ml-[0.025em] text-[#0f172a] dark:text-white"
+            className={`${heroFraunces.className} text-[clamp(4rem,13vw,7.5rem)] font-medium leading-[0.9] tracking-[-0.025em] text-[#0f172a] dark:text-white [font-variation-settings:'opsz'_144,'SOFT'_50,'WONK'_0]`}
           >
             Omni
           </h1>
-          <p className="mt-4 sm:mt-5 text-xl sm:text-2xl text-[#475569] dark:text-slate-400">
-            Fast. Smart. <span className="text-[#6366f1] dark:text-[#818cf8]">Limitless.</span>
+          <p className={`${heroFraunces.className} mt-4 text-[2.125rem] font-normal leading-[1.15] tracking-[-0.01em] text-[#475569] dark:text-slate-400 [font-variation-settings:'opsz'_36,'SOFT'_30,'WONK'_0]`}>
+            Fast. Smart. <span className="italic font-medium text-[#F28F72] dark:text-[#818cf8] [font-variation-settings:'opsz'_48,'SOFT'_20,'WONK'_1]">Limitless.</span>
           </p>
-          <p className="mt-5 sm:mt-6 text-[0.95rem] sm:text-base leading-relaxed max-w-lg text-slate-600 dark:text-slate-300">
+          <p className={`${heroDmSans.className} mt-9 text-[16.5px] leading-[1.7] max-w-lg text-slate-600 dark:text-slate-300`}>
             Chat with any model, study smarter, tailor your resume and build things, without switching apps.
           </p>
 
