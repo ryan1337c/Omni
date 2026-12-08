@@ -97,7 +97,7 @@ A Placement with no dates attached: the Technical Skills section, the Profession
 _Avoid_: Keyword stuffing (when meaning any Skills Listing)
 
 **Current Role**:
-An Experience Entry whose end date is "Present" (or "Current", "Now", "Ongoing", "Today"), or left blank after a range separator ("Jan 2023 –"). A lone date with no range, such as "Mar 2023", is unreadable, not current. A resume can have more than one.
+An Experience Entry whose end date is "Present" (or "Current", "Now", "Ongoing", "Today", "Active", "To Date"), or left blank after a range separator ("Jan 2023 –"). A lone date with no range, such as "Mar 2023" or "2023", is scored for Recency as a short completed Entry, not as current. A resume can have more than one.
 
 **Recency**:
 How long ago a Work History Placement ended. A Current Role has full Recency.

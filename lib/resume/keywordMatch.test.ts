@@ -148,7 +148,7 @@ describe("Keyword credit", () => {
     expect(shownUnnamed.results[0].credit).toBeCloseTo(0.5);
   });
 
-  it.each(["Summer internship", "2019", "Mar 2023", ""])(
+  it.each(["Summer internship", "Mar 2-26 - Present", ""])(
     "gives unreadable dates (%j) the minimum Work History weight",
     async (dates) => {
       const resume = resumeWith({ experience: [job(dates, ["Python scripts"])] });
@@ -156,6 +156,29 @@ describe("Keyword credit", () => {
       expect(await creditFor(keyword("Python"), ratedAt(APPLIED), resume)).toBeCloseTo(0.5);
     },
   );
+
+  it("scores a lone month-and-year date by its Recency with short Duration instead of the minimum fallback", async () => {
+    // SCORED_AT is Oct 2026: Jan 2026 is 9 months (0.75 years) ago → recency 0.925 × short duration 0.8 = 0.74
+    const recent = resumeWith({ experience: [job("Jan 2026", ["Python scripts"])] });
+    // Mar 2023 is 43 months ago → recency ~0.642 × short duration 0.8 ≈ 0.513
+    const older = resumeWith({ experience: [job("Mar 2023", ["Python scripts"])] });
+
+    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), recent)).toBeCloseTo(0.74);
+    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), older)).toBeGreaterThan(0.5);
+    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), recent)).toBeGreaterThan(
+      await creditFor(keyword("Python"), ratedAt(APPLIED), older),
+    );
+  });
+
+  it("scores a lone year by its Recency with short Duration", async () => {
+    // SCORED_AT is Oct 2026: "2026" has end clamped to Oct 2026 → recency 1.0 × short duration 0.8 = 0.8
+    const thisYear = resumeWith({ experience: [job("2026", ["Python scripts"])] });
+    // "2019" ended Dec 2019 (~6.8 years ago) → floors at 0.5
+    const oldYear = resumeWith({ experience: [job("2019", ["Python scripts"])] });
+
+    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), thisYear)).toBeCloseTo(0.8);
+    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), oldYear)).toBeCloseTo(0.5);
+  });
 
   it.each(["Jan 2018 -- Oct 2023", "Jan 2018 − Oct 2023", "Jan 2018—Oct 2023"])(
     "reads %j as a date range",
@@ -166,7 +189,15 @@ describe("Keyword credit", () => {
     },
   );
 
-  it.each(["Jan 2023 -", "2023 – Current", "01/2023 to now", "May 2021 – Ongoing", "2022 - Today"])(
+  it.each([
+    "Jan 2023 -",
+    "2023 – Current",
+    "01/2023 to now",
+    "May 2021 – Ongoing",
+    "2022 - Today",
+    "Jan 2023 - Active",
+    "Jan 2023 - To Date",
+  ])(
     "treats %j as a Current Role",
     async (dates) => {
       const resume = resumeWith({ experience: [job(dates, ["Python scripts"])] });

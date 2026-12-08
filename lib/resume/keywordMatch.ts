@@ -348,7 +348,7 @@ const DUAL_PLACEMENT_BONUS = 0.1;
 const CURRENT_ROLE_WEIGHT = 1;
 const MIN_WORK_HISTORY_WEIGHT = 0.5;
 const PROJECT_MAX_WEIGHT = 0.8;
-const CURRENT_END = /^(present|current|now|ongoing|today)$/i;
+const CURRENT_END = /^(present|presently|current|now|ongoing|today|active|to\s+date)$/i;
 
 function anyMatch(keyword: JdKeyword, texts: string[]): boolean {
   return isMatched(keyword, normalize(texts.filter(Boolean).join(" \n ")));
@@ -428,8 +428,15 @@ const DATE_RANGE = /^(.*?)(?:\s*[–—−]\s*|\s+--?\s*|(?<=\d{4})-|\s+to\s+)(.
 type DateRange = { startMonth: number; endMonth: number; isCurrent: boolean };
 
 function parseDateRange(dates: string, now: Date): DateRange | null {
-  const range = DATE_RANGE.exec(dates.trim());
-  if (!range) return null;
+  const trimmed = dates.trim();
+  const range = DATE_RANGE.exec(trimmed);
+  if (!range) {
+    const startMonth = parseMonthIndex(trimmed, 0);
+    if (startMonth === null) return null;
+    const rawEnd = parseMonthIndex(trimmed, 11) ?? startMonth;
+    const endMonth = Math.min(toMonthIndex(now), rawEnd);
+    return { startMonth, endMonth: Math.max(startMonth, endMonth), isCurrent: false };
+  }
   const startMonth = parseMonthIndex(range[1].trim(), 0);
   if (startMonth === null) return null;
   const endText = range[2].trim();
