@@ -587,7 +587,13 @@ input {
   border-radius: 2px;
   white-space: pre-wrap; /* keeps typed spaces as spaces instead of &nbsp; */
   cursor: text;
+  caret-color: #000;
   transition: background-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+.jake-paper [contenteditable]:empty {
+  display: inline-block;
+  min-width: 1ch;
 }
 
 .jake-paper [contenteditable]:hover {

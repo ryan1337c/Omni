@@ -18,6 +18,9 @@ type EditableTextProps = {
   onBackspaceWhenEmpty?: () => void;
 };
 
+/** A focused empty field has no text node, so the caret has nowhere to render. */
+const CARET_ANCHOR = '\u200B';
+
 /** Focus an editable element and put the caret after its last character. */
 export function focusAtEnd(element: HTMLElement) {
   element.focus();
@@ -28,6 +31,17 @@ export function focusAtEnd(element: HTMLElement) {
   range.collapse(false);
   selection.removeAllRanges();
   selection.addRange(range);
+}
+
+function withoutCaretAnchor(text: string): string {
+  return text.replaceAll(CARET_ANCHOR, '');
+}
+
+/** Give an empty field a text node so the caret is visible, without changing its value. */
+function ensureCaretAnchor(element: HTMLElement) {
+  if (element.textContent) return;
+  element.textContent = CARET_ANCHOR;
+  focusAtEnd(element);
 }
 
 /**
@@ -48,18 +62,40 @@ export default function EditableText({
 
   useLayoutEffect(() => {
     const element = ref.current;
-    if (element && element.textContent !== value) {
-      element.textContent = value;
+    if (!element) return;
+    const shown = document.activeElement === element && value === '' ? CARET_ANCHOR : value;
+    if (element.textContent !== shown) {
+      element.textContent = shown;
+      if (shown === CARET_ANCHOR) focusAtEnd(element);
     }
   }, [value]);
+
+  const handleFocus = () => {
+    const element = ref.current;
+    if (!element) return;
+    ensureCaretAnchor(element);
+    if (issue) onInspect(issue, element);
+  };
+
+  const handleBlur = () => {
+    const element = ref.current;
+    if (element && !withoutCaretAnchor(element.textContent ?? '')) {
+      element.replaceChildren();
+    }
+    if (issue) onLeave(issue.fieldKey);
+  };
 
   const handleInput = () => {
     const element = ref.current;
     if (!element) return;
-    const text = element.textContent ?? '';
+    const text = withoutCaretAnchor(element.textContent ?? '');
     // Browsers can leave a stray <br> after the text is cleared, which defeats the :empty placeholder.
-    if (!text && element.childNodes.length > 0) {
+    if (!text) {
       element.replaceChildren();
+      if (document.activeElement === element) ensureCaretAnchor(element);
+    } else if ((element.textContent ?? '').includes(CARET_ANCHOR)) {
+      element.textContent = text;
+      focusAtEnd(element);
     }
     onChange(text);
   };
@@ -70,7 +106,11 @@ export default function EditableText({
     if (event.key === 'Enter') {
       event.preventDefault();
       onEnter?.();
-    } else if (event.key === 'Backspace' && onBackspaceWhenEmpty && !ref.current?.textContent) {
+    } else if (
+      event.key === 'Backspace' &&
+      onBackspaceWhenEmpty &&
+      !withoutCaretAnchor(ref.current?.textContent ?? '')
+    ) {
       event.preventDefault();
       onBackspaceWhenEmpty();
     }
@@ -104,8 +144,8 @@ export default function EditableText({
             }
           : undefined
       }
-      onFocus={issue ? () => ref.current && onInspect(issue, ref.current) : undefined}
-      onBlur={issue ? () => onLeave(issue.fieldKey) : undefined}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
     />
   );
 }
