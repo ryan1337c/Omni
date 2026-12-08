@@ -1,3 +1,4 @@
+import { missingInfoFieldKey } from '@/lib/resume/missingInfo';
 import type { ExperienceEntry } from '@/lib/resume/schema';
 import { MAX_BULLETS_PER_ENTRY } from '@/lib/resume/parseResumeJson';
 
@@ -35,13 +36,13 @@ export default function ExperienceSection({ entries, actions }: ExperienceSectio
             }
           >
             <SubheadingRow
-              left={<EditableText value={entry.title} placeholder="Job Title" className="font-bold" onChange={edit('title')} />}
-              right={<EditableText value={entry.dates} placeholder="Dates" onChange={edit('dates')} />}
+              left={<EditableText value={entry.title} placeholder="Job Title" fieldKey={missingInfoFieldKey({ section: 'experience', index, field: 'title' })} className="font-bold" onChange={edit('title')} />}
+              right={<EditableText value={entry.dates} placeholder="Dates" fieldKey={missingInfoFieldKey({ section: 'experience', index, field: 'dates' })} onChange={edit('dates')} />}
             />
             <SubheadingRow
               className="text-[10pt] italic"
-              left={<EditableText value={entry.company} placeholder="Company" onChange={edit('company')} />}
-              right={<EditableText value={entry.location} placeholder="Location" onChange={edit('location')} />}
+              left={<EditableText value={entry.company} placeholder="Company" fieldKey={missingInfoFieldKey({ section: 'experience', index, field: 'company' })} onChange={edit('company')} />}
+              right={<EditableText value={entry.location} placeholder="Location" fieldKey={missingInfoFieldKey({ section: 'experience', index, field: 'location' })} onChange={edit('location')} />}
             />
             <BulletList section="experience" entryIndex={index} bullets={entry.bullets} actions={actions} />
           </ResumeEntry>

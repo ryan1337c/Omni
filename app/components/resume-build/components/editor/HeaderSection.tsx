@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { missingInfoFieldKey } from '@/lib/resume/missingInfo';
 import type { ResumeHeader } from '@/lib/resume/schema';
 
 import type { ResumeEditorActions } from '../../hooks/useResumeEditor';
@@ -24,6 +25,7 @@ export default function HeaderSection({ header, actions }: HeaderSectionProps) {
         <EditableText
           value={header.name}
           placeholder="Your Name"
+          fieldKey={missingInfoFieldKey({ section: 'header', field: 'name' })}
           onChange={(value) => actions.updateField({ section: 'header', field: 'name' }, value)}
         />
       </h1>
@@ -38,6 +40,7 @@ export default function HeaderSection({ header, actions }: HeaderSectionProps) {
               <EditableText
                 value={header[field]}
                 placeholder={placeholder}
+                fieldKey={missingInfoFieldKey({ section: 'header', field })}
                 className={isLink ? 'underline' : undefined}
                 onChange={(value) => actions.updateField({ section: 'header', field }, value)}
               />

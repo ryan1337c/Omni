@@ -1,3 +1,4 @@
+import { missingInfoFieldKey } from '@/lib/resume/missingInfo';
 import type { EducationEntry } from '@/lib/resume/schema';
 import { MAX_BULLETS_PER_ENTRY } from '@/lib/resume/parseResumeJson';
 
@@ -35,13 +36,13 @@ export default function EducationSection({ entries, actions }: EducationSectionP
             }
           >
             <SubheadingRow
-              left={<EditableText value={entry.institution} placeholder="Institution" className="font-bold" onChange={edit('institution')} />}
-              right={<EditableText value={entry.location} placeholder="Location" onChange={edit('location')} />}
+              left={<EditableText value={entry.institution} placeholder="Institution" fieldKey={missingInfoFieldKey({ section: 'education', index, field: 'institution' })} className="font-bold" onChange={edit('institution')} />}
+              right={<EditableText value={entry.location} placeholder="Location" fieldKey={missingInfoFieldKey({ section: 'education', index, field: 'location' })} onChange={edit('location')} />}
             />
             <SubheadingRow
               className="text-[10pt] italic"
-              left={<EditableText value={entry.degree} placeholder="Degree" onChange={edit('degree')} />}
-              right={<EditableText value={entry.dates} placeholder="Dates" onChange={edit('dates')} />}
+              left={<EditableText value={entry.degree} placeholder="Degree" fieldKey={missingInfoFieldKey({ section: 'education', index, field: 'degree' })} onChange={edit('degree')} />}
+              right={<EditableText value={entry.dates} placeholder="Dates" fieldKey={missingInfoFieldKey({ section: 'education', index, field: 'dates' })} onChange={edit('dates')} />}
             />
             <BulletList section="education" entryIndex={index} bullets={entry.bullets} actions={actions} />
           </ResumeEntry>

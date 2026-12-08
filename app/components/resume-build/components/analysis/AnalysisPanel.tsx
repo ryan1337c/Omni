@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { FiLoader, FiRefreshCw } from 'react-icons/fi';
 import { resolveCategory, type RequirementResult, type ResumeScore } from '@/lib/resume/keywordMatch';
+import type { MissingInfoIssue } from '@/lib/resume/missingInfo';
 import { SUGGESTIONS_ENABLED } from '@/lib/resume/resumeRules';
 import type { KeywordCategory, KeywordScoring, ResumeContent, SuggestionPass } from '@/lib/resume/schema';
 
@@ -13,13 +14,14 @@ import { coverageSummary, REQUIRED_GUIDE, requiredSummary } from './depthBands';
 import ScoreRing from './ScoreRing';
 import Switch from './Switch';
 
-export type ResumeOverlayMode = 'none' | 'keywords' | 'suggestions';
+export type ResumeOverlayMode = 'none' | 'keywords' | 'missing-info' | 'suggestions';
 
 type AnalysisPanelProps = {
   analysis: ResumeScore;
   jobTitle: string;
   overlayMode: ResumeOverlayMode;
   onOverlayModeChange: (mode: ResumeOverlayMode) => void;
+  missingInfoIssues: readonly MissingInfoIssue[];
   suggestionCount: number;
   suggestionsStatus: SuggestionPass['status'];
   /** True once the editor's resume is not the one this analysis describes. */
@@ -44,6 +46,7 @@ export default function AnalysisPanel({
   jobTitle,
   overlayMode,
   onOverlayModeChange,
+  missingInfoIssues,
   suggestionCount,
   suggestionsStatus,
   isStale,
@@ -60,6 +63,14 @@ export default function AnalysisPanel({
   const isKeywordFallback = scoredBy === 'keyword';
   const suggestionsUnavailable = suggestionsStatus === 'unavailable';
   const canReanalyze = (isStale || suggestionsUnavailable) && !isScoring;
+  const missingInfoCount = missingInfoIssues.length;
+  const scoreAffectingCount = missingInfoIssues.filter((issue) => issue.affectsScore).length;
+  const missingInfoSubtitle =
+    scoreAffectingCount > 0
+      ? `${scoreAffectingCount} ${scoreAffectingCount === 1 ? 'field affects' : 'fields affect'} your Match Score`
+      : missingInfoCount > 0
+        ? 'Highlight unfilled bracketed blanks on the resume'
+        : 'Flag missing dates and unfilled blanks';
 
   return (
     <div className="space-y-6">
@@ -215,6 +226,30 @@ export default function AnalysisPanel({
             checked={overlayMode === 'keywords'}
             onChange={(enabled) => onOverlayModeChange(enabled ? 'keywords' : 'none')}
             label="Highlight keywords"
+          />
+        </div>
+
+        <div className="flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <p className="text-sm font-medium text-slate-900 dark:text-white">Missing Info</p>
+              {missingInfoCount > 0 ? (
+                <span className="rounded-full border border-amber-300/70 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-200">
+                  {missingInfoCount}
+                </span>
+              ) : (
+                <span className="text-[11px] font-medium text-slate-500 dark:text-gray-400">
+                  No issues
+                </span>
+              )}
+            </div>
+            <p className="mt-0.5 text-xs text-slate-600 dark:text-gray-400">{missingInfoSubtitle}</p>
+          </div>
+          <Switch
+            checked={overlayMode === 'missing-info'}
+            onChange={(enabled) => onOverlayModeChange(enabled ? 'missing-info' : 'none')}
+            label="Missing Info"
+            tone="amber"
           />
         </div>
 

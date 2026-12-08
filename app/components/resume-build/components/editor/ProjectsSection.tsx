@@ -1,3 +1,4 @@
+import { missingInfoFieldKey } from '@/lib/resume/missingInfo';
 import type { ProjectEntry } from '@/lib/resume/schema';
 import { MAX_BULLETS_PER_ENTRY } from '@/lib/resume/parseResumeJson';
 
@@ -39,12 +40,12 @@ export default function ProjectsSection({ entries, actions }: ProjectsSectionPro
             <SubheadingRow
               left={
                 <span className="text-[10pt]">
-                  <EditableText value={entry.name} placeholder="Project Name" className="font-bold" onChange={edit('name')} />
+                  <EditableText value={entry.name} placeholder="Project Name" fieldKey={missingInfoFieldKey({ section: 'projects', index, field: 'name' })} className="font-bold" onChange={edit('name')} />
                   <span className={`mx-[0.4em] ${separatorMuted ? 'text-slate-300' : ''}`}>|</span>
-                  <EditableText value={entry.technologies} placeholder="Technologies" className="italic" onChange={edit('technologies')} />
+                  <EditableText value={entry.technologies} placeholder="Technologies" fieldKey={missingInfoFieldKey({ section: 'projects', index, field: 'technologies' })} className="italic" onChange={edit('technologies')} />
                 </span>
               }
-              right={<EditableText value={entry.dates} placeholder="Dates" onChange={edit('dates')} />}
+              right={<EditableText value={entry.dates} placeholder="Dates" fieldKey={missingInfoFieldKey({ section: 'projects', index, field: 'dates' })} onChange={edit('dates')} />}
             />
             <BulletList section="projects" entryIndex={index} bullets={entry.bullets} actions={actions} />
           </ResumeEntry>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { FiX } from 'react-icons/fi';
+import { missingInfoFieldKey } from '@/lib/resume/missingInfo';
 import { MAX_BULLETS_PER_ENTRY } from '@/lib/resume/parseResumeJson';
 
 import type { BulletSection, ResumeEditorActions } from '../../hooks/useResumeEditor';
@@ -52,6 +53,7 @@ export default function BulletList({ section, entryIndex, bullets, actions }: Bu
           <EditableText
             value={bullet}
             placeholder="Describe an accomplishment"
+            fieldKey={missingInfoFieldKey({ section, index: entryIndex, bulletIndex })}
             onChange={(value) => actions.updateField({ section, index: entryIndex, bulletIndex }, value)}
             onEnter={() => insertAfter(bulletIndex)}
             onBackspaceWhenEmpty={() => removeEmpty(bulletIndex)}

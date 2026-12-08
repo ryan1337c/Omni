@@ -321,7 +321,7 @@ export function getMatchLabel(score: number): MatchLabel {
  * - `isMatched` / `findKeywordSpans` — literal text for the highlighter.
  * - `findLiteralPlacements` — the Placements that name a Keyword literally.
  * - `estimateKeywordEvidence` — fallback evidence (Explicit → Mentioned, literal Other → 1, else 0).
- * - `scoreKeywordEvidence` — best Placement by Depth Level, Recency, and Duration, plus
+ * - `scoreKeywordEvidence` — best Placement by Depth Level and Duration, plus
  *   Dual Placement, and Match Probability → credit for Other Keywords, from any source (DIP).
  */
 
@@ -345,8 +345,8 @@ export const IMPLIED_SOFT_SKILL_MULTIPLIER = 0.8;
 const SKILLS_LISTING_WEIGHT = 0.4;
 const DUAL_PLACEMENT_BONUS = 0.1;
 
-const CURRENT_ROLE_WEIGHT = 1;
-const MIN_WORK_HISTORY_WEIGHT = 0.5;
+const EXPERIENCE_MAX_WEIGHT = 1;
+export const MIN_WORK_HISTORY_WEIGHT = 0.5;
 const PROJECT_MAX_WEIGHT = 0.8;
 const CURRENT_END = /^(present|presently|current|now|ongoing|today|active|to\s+date)$/i;
 
@@ -395,8 +395,6 @@ export function isSamePlacementSource(a: PlacementSource, b: PlacementSource): b
 }
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
-const FULL_RECENCY = 1;
-const RECENCY_DECAY_PER_YEAR = 0.1;
 
 /** Months since year 0, so differences are plain subtraction. */
 function toMonthIndex(date: Date): number {
@@ -425,7 +423,7 @@ const FULL_DURATION_YEARS = 3;
 /** "start - end", "start -- end", "start – end", "2019-2021", or "start to end". The end may be blank. */
 const DATE_RANGE = /^(.*?)(?:\s*[–—−]\s*|\s+--?\s*|(?<=\d{4})-|\s+to\s+)(.*)$/i;
 
-type DateRange = { startMonth: number; endMonth: number; isCurrent: boolean };
+type DateRange = { startMonth: number; endMonth: number };
 
 function parseDateRange(dates: string, now: Date): DateRange | null {
   const trimmed = dates.trim();
@@ -435,16 +433,16 @@ function parseDateRange(dates: string, now: Date): DateRange | null {
     if (startMonth === null) return null;
     const rawEnd = parseMonthIndex(trimmed, 11) ?? startMonth;
     const endMonth = Math.min(toMonthIndex(now), rawEnd);
-    return { startMonth, endMonth: Math.max(startMonth, endMonth), isCurrent: false };
+    return { startMonth, endMonth: Math.max(startMonth, endMonth) };
   }
   const startMonth = parseMonthIndex(range[1].trim(), 0);
   if (startMonth === null) return null;
   const endText = range[2].trim();
   if (endText === "" || CURRENT_END.test(endText)) {
-    return { startMonth, endMonth: toMonthIndex(now), isCurrent: true };
+    return { startMonth, endMonth: toMonthIndex(now) };
   }
   const endMonth = parseMonthIndex(endText, 11);
-  return endMonth === null ? null : { startMonth, endMonth, isCurrent: false };
+  return endMonth === null ? null : { startMonth, endMonth };
 }
 
 function durationFactor(years: number): number {
@@ -453,13 +451,19 @@ function durationFactor(years: number): number {
   return SHORT_DURATION_FACTOR + (1 - SHORT_DURATION_FACTOR) * Math.min(1, Math.max(0, progress));
 }
 
-/** Education is a Skills Listing, so its dates add no Recency or Duration. */
+export function isValidWorkHistoryDate(dates: string): boolean {
+  return parseDateRange(dates, new Date(0)) !== null;
+}
+
+/** Education is a Skills Listing, so its dates add no Duration. */
 function placementWeight(source: PlacementSource, resume: ResumeContent, now: Date): number {
   switch (source.section) {
     case "experience":
-      return Math.min(CURRENT_ROLE_WEIGHT, datedWeight(resume.experience[source.entry]?.dates ?? "", now));
+      return Math.min(EXPERIENCE_MAX_WEIGHT, experienceWeight(resume.experience[source.entry]?.dates ?? "", now));
     case "projects":
-      return Math.min(PROJECT_MAX_WEIGHT, datedWeight(resume.projects[source.entry]?.dates ?? "", now));
+      return isValidWorkHistoryDate(resume.projects[source.entry]?.dates ?? "")
+        ? PROJECT_MAX_WEIGHT
+        : MIN_WORK_HISTORY_WEIGHT;
     case "education":
     case "summary":
     case "skills":
@@ -469,15 +473,11 @@ function placementWeight(source: PlacementSource, resume: ResumeContent, now: Da
 }
 
 /** Unreadable dates get the minimum, so a Bullet always outweighs a Skills Listing. */
-function datedWeight(dates: string, now: Date): number {
+function experienceWeight(dates: string, now: Date): number {
   const range = parseDateRange(dates, now);
   if (!range) return MIN_WORK_HISTORY_WEIGHT;
-  const yearsSinceEnd = range.isCurrent
-    ? 0
-    : Math.max(0, toMonthIndex(now) - range.endMonth) / 12;
-  const recency = FULL_RECENCY - RECENCY_DECAY_PER_YEAR * yearsSinceEnd;
   const years = Math.max(0, range.endMonth - range.startMonth) / 12;
-  return Math.max(MIN_WORK_HISTORY_WEIGHT, recency * durationFactor(years));
+  return Math.max(MIN_WORK_HISTORY_WEIGHT, durationFactor(years));
 }
 
 function emptyCategoryScores(): Record<KeywordCategory, CategoryScore> {
@@ -608,7 +608,7 @@ function explicitSkillEvidence(keyword: JdKeyword, resume: ResumeContent): Skill
 /**
  * Fallback when Jev is unavailable: every Explicit Skill is Mentioned at each literal Placement,
  * and an Other Keyword whose term or alias appears literally has Match Probability 1.
- * Everything else is 0. Placement, Recency, and Duration still apply in `scoreKeywordEvidence`.
+ * Everything else is 0. Placement and Duration still apply in `scoreKeywordEvidence`.
  */
 export function estimateKeywordEvidence(
   keywords: JdKeyword[],
@@ -621,7 +621,7 @@ export function estimateKeywordEvidence(
 }
 
 export type ScoreKeywordEvidenceOptions = {
-  /** Reference date for Recency and for "Present" end dates. */
+  /** Reference date for open-ended ("Present") Experience end dates. */
   now?: Date;
 };
 

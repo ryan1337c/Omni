@@ -98,6 +98,7 @@ export {
   normalize,
   resumeToSearchText,
   isMatched,
+  isValidWorkHistoryDate,
   findKeywordSpans,
   estimateKeywordEvidence,
   scoreKeywordEvidence,
@@ -123,6 +124,14 @@ export {
   type ScoreKeywordEvidenceOptions,
   type TextSpan,
 } from "./keywordMatch";
+export {
+  findMissingInfo,
+  hasUnfilledBlank,
+  missingInfoFieldKey,
+  type MissingInfoFieldTarget,
+  type MissingInfoIssue,
+  type MissingInfoKind,
+} from "./missingInfo";
 export {
   compileLatex,
   LatexCompileError,

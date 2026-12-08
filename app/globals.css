@@ -604,6 +604,17 @@ input {
   color: #9ca3af; /* gray-400 */
 }
 
+.jake-paper [contenteditable][data-missing-info="true"],
+.jake-paper [contenteditable][data-missing-info="true"]:hover,
+.jake-paper [contenteditable][data-missing-info="true"]:focus {
+  background-color: #fef3c7; /* amber-100 */
+  box-shadow: 0 0 0 1px rgb(245 158 11 / 0.85); /* amber-500 */
+}
+
+.jake-paper [contenteditable][data-missing-info="true"]:empty::before {
+  color: #b45309; /* amber-700 */
+}
+
 /* Matched keywords use the same sky fill and text as the analysis tags.
    The page stays white in dark mode, so the light tag colors stay readable. */
 ::highlight(resume-keyword) {

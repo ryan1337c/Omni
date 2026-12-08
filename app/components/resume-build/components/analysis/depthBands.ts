@@ -109,7 +109,7 @@ export const KEYWORD_GUIDE: readonly GuideGroup[] = [
         name: "Applied / Production",
         band: HANDS_ON_BAND,
         meaning: "Shows real use in a project or job, with responsibilities or results.",
-        tip: "Full credit. Showing it in your Current Role keeps it weighted highest.",
+        tip: "Top depth level. Experience entries and listing the skill in Technical Skills weight it highest.",
       },
     ],
   },

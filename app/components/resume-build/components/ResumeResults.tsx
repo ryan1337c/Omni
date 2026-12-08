@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { FiArrowLeft, FiDownload, FiLoader } from 'react-icons/fi';
 import type { KeywordMatchResult } from '@/lib/resume/keywordMatch';
+import { findMissingInfo } from '@/lib/resume/missingInfo';
 import type { BulletRef, TailoredResumeResult } from '@/lib/resume/schema';
 import { resolveActiveSuggestions, type SuggestionItemTarget } from '@/lib/resume/suggestions';
 
@@ -48,6 +49,8 @@ export default function ResumeResults({ tailored, jobTitle, onStartOver, onError
       return next;
     });
   }, []);
+
+  const missingInfoIssues = useMemo(() => findMissingInfo(resume), [resume]);
 
   const activeSuggestions = useMemo(
     () =>
@@ -99,6 +102,7 @@ export default function ResumeResults({ tailored, jobTitle, onStartOver, onError
                     jobTitle={jobTitle}
                     overlayMode={overlayMode}
                     onOverlayModeChange={setOverlayMode}
+                    missingInfoIssues={missingInfoIssues}
                     suggestionCount={activeSuggestions.totalCount}
                     suggestionsStatus={suggestions.status}
                     isStale={isStale}
@@ -122,6 +126,10 @@ export default function ResumeResults({ tailored, jobTitle, onStartOver, onError
                 actions={actions}
                 highlightResults={overlayMode === 'keywords' ? analysis.results : NO_RESULTS}
                 scoredResume={scoredResume}
+                missingInfo={{
+                  enabled: overlayMode === 'missing-info',
+                  issues: missingInfoIssues,
+                }}
                 suggestions={{
                   enabled: overlayMode === 'suggestions',
                   active: activeSuggestions,

@@ -1,3 +1,4 @@
+import { missingInfoFieldKey } from '@/lib/resume/missingInfo';
 import type { SkillEntry } from '@/lib/resume/schema';
 
 import type { ResumeEditorActions } from '../../hooks/useResumeEditor';
@@ -26,9 +27,9 @@ export default function SkillsSection({ entries, actions }: SkillsSectionProps) 
         return (
           <ResumeEntry key={index} removeLabel="Remove skill category" onRemove={() => actions.removeEntry('skills', index)}>
             <p className="text-[10pt]">
-              <EditableText value={entry.category} placeholder="Category" className="font-bold" onChange={edit('category')} />
+              <EditableText value={entry.category} placeholder="Category" fieldKey={missingInfoFieldKey({ section: 'skills', index, field: 'category' })} className="font-bold" onChange={edit('category')} />
               {': '}
-              <EditableText value={entry.items} placeholder="Skills, comma separated" onChange={edit('items')} />
+              <EditableText value={entry.items} placeholder="Skills, comma separated" fieldKey={missingInfoFieldKey({ section: 'skills', index, field: 'items' })} onChange={edit('items')} />
             </p>
           </ResumeEntry>
         );

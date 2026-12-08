@@ -1,3 +1,5 @@
+import { missingInfoFieldKey } from '@/lib/resume/missingInfo';
+
 import type { ResumeEditorActions } from '../../hooks/useResumeEditor';
 import EditableText from './EditableText';
 import { ResumeEntry, ResumeSection } from './ResumeSection';
@@ -34,6 +36,7 @@ export default function SummarySection({ summary, open, onOpenChange, actions }:
             <EditableText
               value={summary}
               placeholder="Who you are, what you've done that matters for this role, and the value you'd bring (2-4 sentences)"
+              fieldKey={missingInfoFieldKey({ section: 'summary' })}
               onChange={(value) => actions.updateField({ section: 'summary' }, value)}
             />
           </p>

@@ -1,7 +1,8 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { KeywordMatchResult } from '@/lib/resume/keywordMatch';
+import type { MissingInfoIssue } from '@/lib/resume/missingInfo';
 import { DEFAULT_SECTION_ORDER, type BulletRef, type ResumeContent, type SectionId } from '@/lib/resume/schema';
 import type { ActiveSuggestionsView, SuggestionItemTarget } from '@/lib/resume/suggestions';
 
@@ -17,6 +18,8 @@ import EducationSection from './EducationSection';
 import ExperienceSection from './ExperienceSection';
 import HeaderSection from './HeaderSection';
 import HonorsSection from './HonorsSection';
+import { MissingInfoProvider } from './MissingInfoContext';
+import MissingInfoPopover, { type MissingInfoAnchor } from './MissingInfoPopover';
 import ProjectsSection from './ProjectsSection';
 import { SectionReorderProvider } from './SectionReorder';
 import SkillsSection from './SkillsSection';
@@ -31,6 +34,11 @@ export type PaperSuggestionsProps = {
   onDismiss: (dismissKey: string) => void;
 };
 
+export type PaperMissingInfoProps = {
+  enabled: boolean;
+  issues: readonly MissingInfoIssue[];
+};
+
 type JakeResumePaperProps = {
   resume: ResumeContent;
   actions: ResumeEditorActions;
@@ -38,6 +46,7 @@ type JakeResumePaperProps = {
   highlightResults: KeywordMatchResult[];
   /** The resume `highlightResults` were scored against; their Entry indexes point into it. */
   scoredResume: ResumeContent;
+  missingInfo: PaperMissingInfoProps;
   suggestions: PaperSuggestionsProps;
 };
 
@@ -50,6 +59,7 @@ export default function JakeResumePaper({
   actions,
   highlightResults,
   scoredResume,
+  missingInfo,
   suggestions,
 }: JakeResumePaperProps) {
   const frameRef = useRef<HTMLDivElement>(null);
@@ -58,6 +68,32 @@ export default function JakeResumePaper({
   const [frameWidth, setFrameWidth] = useState(PAPER_WIDTH_PX);
   const [paperHeight, setPaperHeight] = useState(PAPER_HEIGHT_PX);
   const [summaryOpen, setSummaryOpen] = useState(resume.summary !== '');
+  const [missingInfoAnchor, setMissingInfoAnchor] = useState<MissingInfoAnchor | null>(null);
+
+  const handleInspectMissingInfo = useCallback((issue: MissingInfoIssue, element: HTMLElement) => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const frameRect = frame.getBoundingClientRect();
+    const fieldRect = element.getBoundingClientRect();
+    setMissingInfoAnchor({
+      issue,
+      rect: {
+        top: fieldRect.top - frameRect.top,
+        bottom: fieldRect.bottom - frameRect.top,
+        left: fieldRect.left - frameRect.left,
+      },
+    });
+  }, []);
+
+  const handleLeaveMissingInfo = useCallback((fieldKey: string) => {
+    setMissingInfoAnchor((prev) => (prev?.issue.fieldKey === fieldKey ? null : prev));
+  }, []);
+
+  const activeMissingInfoAnchor = useMemo(() => {
+    if (!missingInfo.enabled || !missingInfoAnchor) return null;
+    const current = missingInfo.issues.find((issue) => issue.fieldKey === missingInfoAnchor.issue.fieldKey);
+    return current ? { ...missingInfoAnchor, issue: current } : null;
+  }, [missingInfo.enabled, missingInfo.issues, missingInfoAnchor]);
 
   useResumeKeywordHighlights(paperRef, highlightResults, scoredResume, resume);
   useWidowBullets(paperRef, resume, scale, paperHeight, suggestions.onWidowBulletsChange);
@@ -122,31 +158,42 @@ export default function JakeResumePaper({
   return (
     // The transform doesn't shrink the layout box, so the frame reserves the scaled height itself.
     <div ref={frameRef} className="relative w-full" style={{ height: paperHeight * scale }}>
-      <div
-        ref={paperRef}
-        className="jake-paper group/paper relative mx-auto origin-top-left bg-white p-[0.5in] shadow-lg ring-1 ring-black/5"
-        style={{ width: PAPER_WIDTH_PX, minHeight: PAPER_HEIGHT_PX, transform: `scale(${scale})` }}
+      <MissingInfoProvider
+        enabled={missingInfo.enabled}
+        issues={missingInfo.issues}
+        onInspect={handleInspectMissingInfo}
+        onLeave={handleLeaveMissingInfo}
       >
-        <HeaderSection header={resume.header} actions={actions} />
-        <SectionReorderProvider visibleOrder={visibleOrder} onMove={actions.moveSection}>
-          {renderOrder.map((id) => (
-            <Fragment key={id}>{sections[id]}</Fragment>
-          ))}
-        </SectionReorderProvider>
+        <div
+          ref={paperRef}
+          className="jake-paper group/paper relative mx-auto origin-top-left bg-white p-[0.5in] shadow-lg ring-1 ring-black/5"
+          style={{ width: PAPER_WIDTH_PX, minHeight: PAPER_HEIGHT_PX, transform: `scale(${scale})` }}
+        >
+          <HeaderSection header={resume.header} actions={actions} />
+          <SectionReorderProvider visibleOrder={visibleOrder} onMove={actions.moveSection}>
+            {renderOrder.map((id) => (
+              <Fragment key={id}>{sections[id]}</Fragment>
+            ))}
+          </SectionReorderProvider>
 
-        {/* Jake's format targets one page, so flag where the PDF would break onto page 2. */}
-        {overflowsPage && (
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-0 border-t border-dashed border-red-400"
-            style={{ top: PAPER_HEIGHT_PX }}
-          >
-            <span className="absolute right-3 top-0 -translate-y-1/2 bg-white px-1.5 font-sans text-[10px] font-medium uppercase tracking-wide text-red-500">
-              Page 1 ends here
-            </span>
-          </div>
-        )}
-      </div>
+          {/* Jake's format targets one page, so flag where the PDF would break onto page 2. */}
+          {overflowsPage && (
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 border-t border-dashed border-red-400"
+              style={{ top: PAPER_HEIGHT_PX }}
+            >
+              <span className="absolute right-3 top-0 -translate-y-1/2 bg-white px-1.5 font-sans text-[10px] font-medium uppercase tracking-wide text-red-500">
+                Page 1 ends here
+              </span>
+            </div>
+          )}
+        </div>
+      </MissingInfoProvider>
+
+      {activeMissingInfoAnchor && (
+        <MissingInfoPopover anchor={activeMissingInfoAnchor} frameWidth={frameWidth} />
+      )}
 
       {suggestions.enabled && activeAnchor && (
         <SuggestionPopover

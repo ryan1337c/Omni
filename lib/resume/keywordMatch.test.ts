@@ -106,32 +106,24 @@ describe("Keyword credit", () => {
     expect(await creditFor(keyword("Python"), ratedAt(APPLIED), resume)).toBeCloseTo(1);
   });
 
-  it("decays an older role by 0.1 per year since it ended, down to 0.5", async () => {
-    const endedThreeYearsAgo = resumeWith({
-      experience: [job("Jan 2018 - Oct 2023", ["Built Python data pipelines"])],
-    });
+  it("does not decay an older Experience role; Duration alone decides its weight", async () => {
     const endedLongAgo = resumeWith({
       experience: [job("Jan 2008 - Dec 2014", ["Built Python data pipelines"])],
     });
+    const shortAndOld = resumeWith({
+      experience: [job("Jan 2012 - Jun 2012", ["Python scripts"])],
+    });
 
-    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), endedThreeYearsAgo)).toBeCloseTo(0.7);
-    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), endedLongAgo)).toBeCloseTo(0.5);
+    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), endedLongAgo)).toBeCloseTo(1);
+    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), shortAndOld)).toBeCloseTo(0.8);
   });
 
-  it("scales by Duration from 0.8 under a year to 1.0 at three years", async () => {
+  it("scales Experience by Duration from 0.8 under a year to 1.0 at three years", async () => {
     const sixMonths = resumeWith({ experience: [job("Apr 2026 - Present", ["Python APIs"])] });
     const twoYears = resumeWith({ experience: [job("Oct 2024 - Present", ["Python APIs"])] });
 
     expect(await creditFor(keyword("Python"), ratedAt(APPLIED), sixMonths)).toBeCloseTo(0.8);
     expect(await creditFor(keyword("Python"), ratedAt(APPLIED), twoYears)).toBeCloseTo(0.9);
-  });
-
-  it("never lets a Work History placement fall to the Skills Listing weight", async () => {
-    const shortAndOld = resumeWith({
-      experience: [job("Jan 2012 - Jun 2012", ["Python scripts"])],
-    });
-
-    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), shortAndOld)).toBeCloseTo(0.5);
   });
 
   it("does not count a term in a company name, location, or school name as naming the skill", async () => {
@@ -157,27 +149,14 @@ describe("Keyword credit", () => {
     },
   );
 
-  it("scores a lone month-and-year date by its Recency with short Duration instead of the minimum fallback", async () => {
-    // SCORED_AT is Oct 2026: Jan 2026 is 9 months (0.75 years) ago → recency 0.925 × short duration 0.8 = 0.74
-    const recent = resumeWith({ experience: [job("Jan 2026", ["Python scripts"])] });
-    // Mar 2023 is 43 months ago → recency ~0.642 × short duration 0.8 ≈ 0.513
-    const older = resumeWith({ experience: [job("Mar 2023", ["Python scripts"])] });
-
-    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), recent)).toBeCloseTo(0.74);
-    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), older)).toBeGreaterThan(0.5);
-    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), recent)).toBeGreaterThan(
-      await creditFor(keyword("Python"), ratedAt(APPLIED), older),
-    );
-  });
-
-  it("scores a lone year by its Recency with short Duration", async () => {
-    // SCORED_AT is Oct 2026: "2026" has end clamped to Oct 2026 → recency 1.0 × short duration 0.8 = 0.8
-    const thisYear = resumeWith({ experience: [job("2026", ["Python scripts"])] });
-    // "2019" ended Dec 2019 (~6.8 years ago) → floors at 0.5
+  it("scores a lone month-and-year or lone year Experience date with short Duration instead of the minimum fallback", async () => {
+    const monthYear = resumeWith({ experience: [job("Jan 2026", ["Python scripts"])] });
+    const olderMonthYear = resumeWith({ experience: [job("Mar 2023", ["Python scripts"])] });
     const oldYear = resumeWith({ experience: [job("2019", ["Python scripts"])] });
 
-    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), thisYear)).toBeCloseTo(0.8);
-    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), oldYear)).toBeCloseTo(0.5);
+    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), monthYear)).toBeCloseTo(0.8);
+    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), olderMonthYear)).toBeCloseTo(0.8);
+    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), oldYear)).toBeCloseTo(0.8);
   });
 
   it.each(["Jan 2018 -- Oct 2023", "Jan 2018 − Oct 2023", "Jan 2018—Oct 2023"])(
@@ -185,7 +164,7 @@ describe("Keyword credit", () => {
     async (dates) => {
       const resume = resumeWith({ experience: [job(dates, ["Python scripts"])] });
 
-      expect(await creditFor(keyword("Python"), ratedAt(APPLIED), resume)).toBeCloseTo(0.7);
+      expect(await creditFor(keyword("Python"), ratedAt(APPLIED), resume)).toBeCloseTo(1);
     },
   );
 
@@ -198,7 +177,7 @@ describe("Keyword credit", () => {
     "Jan 2023 - Active",
     "Jan 2023 - To Date",
   ])(
-    "treats %j as a Current Role",
+    "treats %j as an open-ended range ending now",
     async (dates) => {
       const resume = resumeWith({ experience: [job(dates, ["Python scripts"])] });
 
@@ -206,20 +185,38 @@ describe("Keyword credit", () => {
     },
   );
 
-  it("caps a Project below a Current Role at 0.8, and decays it like a job", async () => {
+  it("gives any Project with a valid date a flat 0.8 weight, and drops blank or unreadable Project dates to 0.5", async () => {
     const ongoing = resumeWith({
       projects: [
         { name: "Tracker", technologies: "Python, Flask", dates: "Jan 2022 - Present", bullets: [] },
       ],
     });
-    const endedThreeYearsAgo = resumeWith({
+    const oldShort = resumeWith({
       projects: [
-        { name: "Tracker", technologies: "", dates: "Jan 2018 - Oct 2023", bullets: ["Wrote it in Python"] },
+        { name: "Tracker", technologies: "", dates: "Dec 2022 - Feb 2023", bullets: ["Wrote it in Python"] },
+      ],
+    });
+    const loneDate = resumeWith({
+      projects: [
+        { name: "Tracker", technologies: "", dates: "Jan 2026", bullets: ["Wrote it in Python"] },
+      ],
+    });
+    const missingDate = resumeWith({
+      projects: [
+        { name: "Tracker", technologies: "", dates: "", bullets: ["Wrote it in Python"] },
+      ],
+    });
+    const badDate = resumeWith({
+      projects: [
+        { name: "Tracker", technologies: "", dates: "Mar 2-26 - Present", bullets: ["Wrote it in Python"] },
       ],
     });
 
     expect(await creditFor(keyword("Python"), ratedAt(APPLIED), ongoing)).toBeCloseTo(0.8);
-    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), endedThreeYearsAgo)).toBeCloseTo(0.7);
+    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), oldShort)).toBeCloseTo(0.8);
+    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), loneDate)).toBeCloseTo(0.8);
+    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), missingDate)).toBeCloseTo(0.5);
+    expect(await creditFor(keyword("Python"), ratedAt(APPLIED), badDate)).toBeCloseTo(0.5);
   });
 
   describe("Dual Placement", () => {
@@ -275,11 +272,11 @@ describe("Keyword credit", () => {
       expect(score.results[0].credit).toBeCloseTo(2 / 3 + 0.1);
     });
 
-    it("scores deep use in an old Entry and a mention in the Current Role by the best Placement", async () => {
+    it("scores deep use in a short Entry and a mention in a long Entry by the best Placement", async () => {
       const resume = resumeWith({
         experience: [
           job("Jan 2022 - Present", ["Python scripts"], "Manager"),
-          job("Jan 2008 - Dec 2014", ["Built Python data pipelines"], "Data Engineer"),
+          job("Jan 2024 - Jun 2024", ["Built Python data pipelines"], "Data Engineer"),
         ],
       });
       const answers = byEntry({ Manager: { score: MENTIONED - 1 }, "Data Engineer": { score: APPLIED - 1 } });
@@ -287,7 +284,7 @@ describe("Keyword credit", () => {
       const score = await scoreWithJev([keyword("Python")], answers, resume);
 
       expect(score.results[0].level).toBe(APPLIED);
-      expect(score.results[0].credit).toBeCloseTo(0.5);
+      expect(score.results[0].credit).toBeCloseTo(0.8);
     });
 
     it("does not count a Placement whose presence is below 0.7", async () => {
@@ -456,11 +453,11 @@ describe("Keyword credit", () => {
       expect(score.results[0].credit).toBeCloseTo(0.8);
     });
 
-    it("weights the demonstrating Entry by Recency and Duration", async () => {
+    it("weights the demonstrating Entry by Duration", async () => {
       const resume = resumeWith({
         experience: [
           job("Jan 2022 - Present", [BUILT_API], "Backend Engineer"),
-          job("Jan 2018 - Oct 2023", [LED_MIGRATION], "Tech Lead"),
+          job("Jan 2024 - Jun 2024", [LED_MIGRATION], "Tech Lead"),
         ],
         skills: [{ category: "Strengths", items: "Leadership" }],
       });
@@ -468,7 +465,7 @@ describe("Keyword credit", () => {
       const score = await scoreWithJev([soft("Leadership")], { bullets: { [BUILT_API]: 0.1, [LED_MIGRATION]: 0.9 } }, resume);
 
       expect(score.results[0].level).toBe(APPLIED);
-      expect(score.results[0].credit).toBeCloseTo(0.7 + 0.1);
+      expect(score.results[0].credit).toBeCloseTo(0.8 + 0.1);
     });
   });
 

@@ -62,7 +62,7 @@ The job description's own wording of what an Other Keyword asks for, such as "+3
 _Avoid_: Requirement (that is what the Clause describes), source text
 
 **Semantic Match**:
-An Other Keyword the resume satisfies in meaning, whatever the wording, judged against its Clause when it has one. "Bachelor of Science in Computer Science, Honours" is a Semantic Match for "BS in Computer Science". Placement, Recency, Duration, and Depth Level do not apply.
+An Other Keyword the resume satisfies in meaning, whatever the wording, judged against its Clause when it has one. "Bachelor of Science in Computer Science, Honours" is a Semantic Match for "BS in Computer Science". Placement, Duration, and Depth Level do not apply.
 
 **Match Probability**:
 How likely it is, from 0 to 1, that the resume satisfies an Other Keyword. It decides how much credit a Semantic Match earns.
@@ -87,23 +87,17 @@ _Avoid_: ATS score, resume score
 Where an Explicit or Implied Skill appears in the resume. There are two kinds: Work History and Skills Listing. One Keyword can have several Placements.
 
 **Work History**:
-A Placement in an Experience Entry's title or Bullets, or in a Projects Entry. It carries dates, so it has Recency and Duration.
+A Placement in an Experience Entry's title or Bullets, or in a Projects Entry. Experience Entries carry Duration; Projects Entries carry a fixed weight when dated.
 
 **Project**:
-A Work History Placement in a Projects Entry. It always counts for less than a Current Role.
+A Work History Placement in a Projects Entry. It earns a fixed weight below a full-credit Experience Entry whenever it has a valid date, and falls back to the minimum Work History weight when its date is missing or unreadable.
 
 **Skills Listing**:
 A Placement with no dates attached: the Technical Skills section, the Professional Summary, Education, or an Honor.
 _Avoid_: Keyword stuffing (when meaning any Skills Listing)
 
-**Current Role**:
-An Experience Entry whose end date is "Present" (or "Current", "Now", "Ongoing", "Today", "Active", "To Date"), or left blank after a range separator ("Jan 2023 –"). A lone date with no range, such as "Mar 2023" or "2023", is scored for Recency as a short completed Entry, not as current. A resume can have more than one.
-
-**Recency**:
-How long ago a Work History Placement ended. A Current Role has full Recency.
-
 **Duration**:
-How long the Entry behind a Work History Placement lasted.
+How long the Experience Entry behind a Work History Placement lasted. Open-ended dates ending in "Present" (or "Current", "Now", "Ongoing", "Today", "Active", "To Date", "Presently", or blank after a range separator) measure through today. A lone date without a range counts as a short completed Entry. Duration does not apply to Projects.
 
 **Dual Placement**:
 An Explicit Skill that appears both in Work History and in a Skills Listing.
@@ -119,6 +113,9 @@ _Avoid_: Golden rules, prompt rules
 **Suggestion**:
 Advisory coaching attached to one Bullet, Honor, or Professional Summary sentence span when it falls short of the Resume Rules or lacks concrete specifics only the candidate can supply.
 _Avoid_: Tip, feedback, warning, issue
+
+**Missing Info**:
+Deterministic flags on missing or malformed crucial resume fields — such as blank or unreadable Work History dates that lower Match Score weight, or unfilled bracketed blanks in resume text — highlighted directly on the editable resume when toggled on.
 
 **Widow**:
 A final wrapped line of a Bullet that covers less than one quarter of the line width.

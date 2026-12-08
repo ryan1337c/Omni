@@ -1,3 +1,4 @@
+import { missingInfoFieldKey } from '@/lib/resume/missingInfo';
 import type { HonorEntry } from '@/lib/resume/schema';
 
 import type { ResumeEditorActions } from '../../hooks/useResumeEditor';
@@ -36,15 +37,16 @@ export default function HonorsSection({ entries, actions }: HonorsSectionProps) 
           >
             <p className="relative mt-[2pt] text-[10pt]" {...honorProps(index)}>
               <span aria-hidden className="absolute -left-[0.1in] top-[4.5pt] h-[3pt] w-[3pt] rounded-full bg-black" />
-              <EditableText value={entry.title} placeholder="Title" className="font-bold" onChange={edit('title')} />
+              <EditableText value={entry.title} placeholder="Title" fieldKey={missingInfoFieldKey({ section: 'honors', index, field: 'title' })} className="font-bold" onChange={edit('title')} />
               <span className={separatorClass(!!entry.title && !!entry.issuer)}>, </span>
-              <EditableText value={entry.issuer} placeholder="Issuing organization" onChange={edit('issuer')} />
+              <EditableText value={entry.issuer} placeholder="Issuing organization" fieldKey={missingInfoFieldKey({ section: 'honors', index, field: 'issuer' })} onChange={edit('issuer')} />
               <span className={separatorClass(!!(entry.title || entry.issuer) && !!entry.date)}>, </span>
-              <EditableText value={entry.date} placeholder="Date" onChange={edit('date')} />
+              <EditableText value={entry.date} placeholder="Date" fieldKey={missingInfoFieldKey({ section: 'honors', index, field: 'date' })} onChange={edit('date')} />
               <span className={separatorClass(hasCore && !!entry.description)}> — </span>
               <EditableText
                 value={entry.description}
                 placeholder="Add context: why you won it or the scale of the competition"
+                fieldKey={missingInfoFieldKey({ section: 'honors', index, field: 'description' })}
                 onChange={edit('description')}
               />
             </p>
