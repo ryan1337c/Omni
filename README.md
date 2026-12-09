@@ -1,14 +1,14 @@
 <h1 align="center">
   <br>
-  <a href="https://github.com/ryan1337c/Omni">
-    <img src="https://raw.githubusercontent.com/ryan1337c/Omni/master/assets/omni-logo.png" alt="Omni" width="200">
+  <a href="https://github.com/ryan1337c/Mevv">
+    <img src="https://raw.githubusercontent.com/ryan1337c/Omni/master/assets/omni-logo.png" alt="Mevv" width="200">
   </a>
   <br>
-  Omni
+  Mevv
   <br>
 </h1>
 
-<h4 align="center">Meet Omni — an all-in-one copilot that can help you with everyday tasks like conversations, decision-making, coding, and image generation.</h4>
+<h4 align="center">Meet Mevv — an all-in-one copilot that can help you with everyday tasks like conversations, decision-making, coding, and image generation.</h4>
 
 <p align="center">
   <a href="#key-features">Key Features</a> •
@@ -39,7 +39,7 @@
 * AI-Assisted Coding
   - Get coding guidance, suggested solutions, and help debugging errors.
 * Conversation History
-  - Save and revisit previous conversations with Omni.
+  - Save and revisit previous conversations with .
 * User Accounts
   - Securely register, sign in, and manage personalized AI sessions.
 
@@ -61,8 +61,8 @@ Before getting started, ensure you have:
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/ryan1337c/Omni.git
-   cd Omni
+   git clone https://github.com/ryan1337c/Mevv.git
+   cd Mevv
    ```
 
 2. Install dependencies:
@@ -123,7 +123,7 @@ npm start
 1. Create an account or sign in.
 2. Choose an AI model for your task.
 3. Enter a prompt or upload a supported document.
-4. Use Omni to chat, generate images, tailor resumes, create quizzes and flashcards, or get coding assistance.
+4. Use Mevv to chat, generate images, tailor resumes, create quizzes and flashcards, or get coding assistance.
 5. Access previous conversations from your chat history.
 
 ## Credits
