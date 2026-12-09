@@ -35,7 +35,7 @@ export default function BillingSection({
             <div className="flex items-center justify-between gap-4">
               <div className="min-w-0 pr-6">
                 <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                  Omni Free
+                  Mevv Free
                 </p>
                 <p className="mt-1 pr-4 text-xs text-slate-500 dark:text-slate-400">
                   Essential tools for everyday tasks

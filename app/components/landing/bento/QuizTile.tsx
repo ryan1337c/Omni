@@ -311,7 +311,7 @@ const QuizTile = () => {
     <BentoTile
       title="Quizzes from your notes"
       href="/pages/home"
-      linkLabel="Open Omni to create a quiz"
+      linkLabel="Open Mevv to create a quiz"
       className="bento-pin bento-pin-tr md:col-span-2 lg:col-span-7 lg:min-h-[340px]"
     >
       <p className="sr-only">

@@ -76,7 +76,7 @@ export default function ChatsView({
                 />
             </div>
             <div className="flex-shrink-0 text-sm text-slate-500 dark:text-gray-500 mb-4 px-1">
-                <p>{totalChats} {totalChats === 1 ? 'chat' : 'chats'} with Omni</p>
+                <p>{totalChats} {totalChats === 1 ? 'chat' : 'chats'} with Mevv</p>
             </div>
         </div>
 

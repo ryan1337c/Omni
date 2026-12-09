@@ -10,8 +10,14 @@ import { ThemeProvider } from "./components/ThemeProvider";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Omni",
+  title: "Mevv",
   description: "An AI powered app designed to assist in common tasks",
+  icons: {
+    icon: [
+      { url: "/mevv-icon-light.png", type: "image/png", media: "(prefers-color-scheme: light)" },
+      { url: "/mevv-icon-dark.png", type: "image/png", media: "(prefers-color-scheme: dark)" },
+    ],
+  },
 };
 
 export default function RootLayout({

@@ -1,4 +1,4 @@
-# Omni Subscription Schema & Workflow
+# Mevv Subscription Schema & Workflow
 
 ## Overview
 

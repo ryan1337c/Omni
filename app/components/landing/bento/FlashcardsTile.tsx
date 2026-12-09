@@ -212,7 +212,7 @@ const FlashcardsTile = () => {
     <BentoTile
       title="Flashcards that flip"
       href="/pages/home"
-      linkLabel="Open Omni to make flashcards"
+      linkLabel="Open Mevv to make flashcards"
       className="bento-dots bento-pin bento-pin-bl min-h-[270px] md:min-h-[370px] lg:col-span-5 lg:min-h-[340px]"
     >
       <p className="sr-only">Turn your notes into flashcards and flip through them to study.</p>

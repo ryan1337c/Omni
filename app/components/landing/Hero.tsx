@@ -5,7 +5,6 @@ import { faRocket } from '@fortawesome/free-solid-svg-icons';
 import { BsChatDots, BsStickies, BsPatchQuestion, BsImage, BsFileText } from 'react-icons/bs';
 import type { IconType } from 'react-icons';
 import { RainbowButton } from '@/components/ui/rainbow-button';
-import icon from '@/public/omni-logo.png';
 import { heroDmSans, heroFraunces } from './heroFonts';
 
 type OrbitItem = { label: string; icon: IconType; color: string };
@@ -58,7 +57,8 @@ const HeroOrb = () => (
     {/* Center logo */}
     <div className="hero-orb-core relative w-[170px] h-[170px] rounded-full grid place-items-center bg-gradient-to-br from-[#fccdbe] via-[#ff9bc3] to-[#beacfe] shadow-[0_0_80px_20px_rgba(255,155,195,.55)] dark:from-[#a5b4fc] dark:via-[#6366F1] dark:to-[#4338ca] dark:shadow-[0_0_80px_20px_rgba(99,102,241,.5)]">
       <div className="absolute inset-3 rounded-full bg-white/40 dark:bg-white/10 backdrop-blur" />
-      <img src={icon.src} alt="" className="relative w-24 h-24 rounded-3xl shadow-xl" />
+      <img src="/mevv-icon-light.png" alt="" className="relative w-24 h-24 rounded-3xl shadow-xl dark:hidden" />
+      <img src="/mevv-icon-dark.png" alt="" className="relative hidden w-24 h-24 rounded-3xl shadow-xl dark:block" />
     </div>
   </div>
 );
@@ -75,7 +75,7 @@ const Hero = ({ onWatchDemo }: { onWatchDemo?: () => void }) => {
           <h1
             className={`${heroFraunces.className} text-[clamp(4rem,13vw,7.5rem)] font-medium leading-[0.9] tracking-[-0.025em] text-[#0f172a] dark:text-white [font-variation-settings:'opsz'_144,'SOFT'_50,'WONK'_0]`}
           >
-            Omni
+            Mevv
           </h1>
           <p className={`${heroFraunces.className} mt-4 text-[2.125rem] font-normal leading-[1.15] tracking-[-0.01em] text-[#475569] dark:text-slate-400 [font-variation-settings:'opsz'_36,'SOFT'_30,'WONK'_0]`}>
             Fast. Smart. <span className="italic font-medium text-[#F28F72] dark:text-[#818cf8] [font-variation-settings:'opsz'_48,'SOFT'_20,'WONK'_1]">Limitless.</span>

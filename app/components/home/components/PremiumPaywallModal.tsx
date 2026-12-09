@@ -63,7 +63,7 @@ export default function PremiumPaywallModal({
               Unlock {premiumFeatureLabels[feature]}
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
-              Upgrade to Pro and get the complete Omni toolkit for work, study,
+              Upgrade to Pro and get the complete Mevv toolkit for work, study,
               and everything in between.
             </p>
 

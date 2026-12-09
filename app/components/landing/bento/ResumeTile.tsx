@@ -214,12 +214,12 @@ const ResumeTile = () => {
     <BentoTile
       title="Tailor your resume"
       href="/pages/home"
-      linkLabel="Open Omni to tailor your resume"
+      linkLabel="Open Mevv to tailor your resume"
       className="min-h-[340px] md:min-h-[370px] lg:col-span-4 lg:min-h-[400px]"
       art={<Swoosh id="bento-sw-b" side="b" />}
     >
       <p className="sr-only">
-        Paste a job description and Omni tailors your resume to it, with an ATS-style match score.
+        Paste a job description and Mevv tailors your resume to it, with an ATS-style match score.
       </p>
 
       <div ref={rootRef} className="bento-resume relative z-10 px-4 pt-14 md:pt-16 lg:pt-[76px]">

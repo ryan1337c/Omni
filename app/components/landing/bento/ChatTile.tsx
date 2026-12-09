@@ -460,7 +460,7 @@ const ChatTile = () => {
     <BentoTile
       title="Chat and generate with any AI model"
       href="/pages/home"
-      linkLabel="Open Omni to chat and generate images"
+      linkLabel="Open Mevv to chat and generate images"
       className="min-h-[340px] sm:min-h-[360px] md:col-span-2 lg:col-span-8 lg:min-h-[400px]"
       art={<Swoosh id="bento-sw-a" side="a" />}
     >

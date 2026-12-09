@@ -98,7 +98,7 @@ function HomeSidebar({
                 className={`whitespace-nowrap font-bold text-xl transition-all duration-300 ${isSidebarExpanded ? "w-auto opacity-100 ml-3" : "w-0 opacity-0"} text-lg text-slate-800 dark:text-textDark`}
                 onClick={() => router.push("/")}
               >
-                Omni
+                Mevv
               </button>
             </div>
           </div>

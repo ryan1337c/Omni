@@ -115,7 +115,7 @@ export default function Home() {
           <section id="demo" ref={setDemoSectionRef} className="scroll-mt-24 w-full flex flex-col items-center py-16 px-4">
             <div className={`flex flex-col items-center text-center ${heroVideoSectionSeen ? 'transition-none' : 'transition-opacity duration-1000 ease-in'} ${demoRevealed ? 'opacity-100' : 'opacity-0'}`}>
               <h2 className="mb-10 text-4xl leading-[0.95] text-[#0f172a] sm:text-5xl dark:text-white">
-                <span className={`${heroFraunces.className} font-medium tracking-[-0.025em] [font-variation-settings:'opsz'_144,'SOFT'_50,'WONK'_0]`}>See Omni</span>{' '}
+                <span className={`${heroFraunces.className} font-medium tracking-[-0.025em] [font-variation-settings:'opsz'_144,'SOFT'_50,'WONK'_0]`}>See Mevv</span>{' '}
                 {/* Play-button chip set into the title (same palette as the hero orb); also starts the video.
                     On hover the play icon follows the cursor left/right, staying inside the pill. */}
                 <button
@@ -207,7 +207,7 @@ export default function Home() {
         `}>
           <div className="flex flex-col items-center sm:items-start gap-3">
               <p className={`text-sm font-medium dark:text-gray-400 text-slate-600`}>
-              © 2026 Omni | All Rights Reserved
+              © 2026 Mevv | All Rights Reserved
               </p>
               <button 
                   onClick={() => setIsPolicyOpen(true)}
@@ -246,18 +246,18 @@ export default function Home() {
               <div className="space-y-6 text-sm dark:text-gray-300 text-gray-600 leading-relaxed">
                 <section>
                   <h3 className="text-lg font-semibold dark:text-white text-black mb-2">1. Information We Collect</h3>
-                  <p>Omni collects minimal data necessary to provide AI services, including account information (email). We do not sell your personal data to third parties.</p>
+                  <p>Mevv collects minimal data necessary to provide AI services, including account information (email). We do not sell your personal data to third parties.</p>
                 </section>
 
                 <section>
                   <h3 className="text-lg font-semibold dark:text-white text-black mb-2">2. How We Use AI Models</h3>
-                  <p>When you interact with Omni, your prompts are processed by various LLMs. While we ensure secure transit, please avoid sharing sensitive personal identifiers within chats.</p>
+                  <p>When you interact with Mevv, your prompts are processed by various LLMs. While we ensure secure transit, please avoid sharing sensitive personal identifiers within chats.</p>
                 </section>
 
                 <section>
                   <h3 className="text-lg font-semibold dark:text-white text-black mb-2">3. Cookies & Tracking</h3>
                   <p> We use essential cookies to store your login state and maintain your session security. 
-                    We also use analytical cookies via Vercel to understand how users interact with our interface to optimize the &quot;Omni&quot; experience. 
+                    We also use analytical cookies via Vercel to understand how users interact with our interface to optimize the &quot;Mevv&quot; experience. 
                     Our tracking is used strictly for performance optimization and does not track you across other websites.</p>
                 </section>
 
@@ -267,7 +267,7 @@ export default function Home() {
                 </section>
 
                 <p className="pt-4 border-t dark:border-white/10 italic">
-                  Last Updated: January 2025. By using Omni, you agree to these terms.
+                  Last Updated: January 2025. By using Mevv, you agree to these terms.
                 </p>
               </div>
             </div>

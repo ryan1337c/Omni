@@ -10,7 +10,6 @@ import { faArrowRightToBracket, faUserPlus } from '@fortawesome/free-solid-svg-i
 import { Menu, X, Moon, Sun } from 'lucide-react';
 import ProfileMenu, { ProfileMenuItems } from './ProfileMenu';
 import SettingsModal from '@/app/components/settings';
-import icon from "@/public/omni-logo.png";
 
 // Features and Demo scroll to sections on the landing page (id="features" / id="demo").
 const NAV_LINKS = [
@@ -112,12 +111,17 @@ const Header = () => {
         <div className="flex-1 flex justify-start min-w-0">
           <Link href="/" onClick={closeMenu} className="flex items-center gap-2.5">
             <img
-              src={icon.src}
-              alt="Omni logo"
-              className="w-9 h-9 md:w-10 md:h-10 object-contain"
+              src="/mevv-icon-light.png"
+              alt="Mevv logo"
+              className="w-9 h-9 md:w-10 md:h-10 object-contain rounded-lg dark:hidden"
+            />
+            <img
+              src="/mevv-icon-dark.png"
+              alt="Mevv logo"
+              className="hidden w-9 h-9 md:w-10 md:h-10 object-contain rounded-lg dark:block"
             />
             <span className="text-xl md:text-2xl font-extrabold tracking-tight text-[#0f172a] dark:text-white">
-              Omni
+              Mevv
             </span>
           </Link>
         </div>

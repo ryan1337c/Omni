@@ -14,7 +14,7 @@ const CATEGORIES: Category[] = [
     label: 'Getting started & pricing',
     items: [
       {
-        q: 'Is Omni free to use? How do credits work?',
+        q: 'Is Mevv free to use? How do credits work?',
         a: 'Yes. You get 20 free credits every day, no card needed. A chat message costs 1 credit and an image costs 8. Credits reset daily at midnight UTC, and if a request fails you get the credits back.',
       },
       {
@@ -40,8 +40,8 @@ const CATEGORIES: Category[] = [
         a: "You can choose from several leading AI models in the chat's model menu and switch whenever you like, even mid-study session. You can also generate images right from the chat.",
       },
       {
-        q: 'Why use Omni instead of ChatGPT or Claude directly?',
-        a: "Omni puts several AI models in one place and adds study tools those apps don't have: it builds quizzes from your notes or past tests, makes flashcard decks, and tailors your resume to a job posting. Everything is saved in one account.",
+        q: 'Why use Mevv instead of ChatGPT or Claude directly?',
+        a: "Mevv puts several AI models in one place and adds study tools those apps don't have: it builds quizzes from your notes or past tests, makes flashcard decks, and tailors your resume to a job posting. Everything is saved in one account.",
       },
     ],
   },
@@ -61,15 +61,15 @@ const CATEGORIES: Category[] = [
   },
   {
     id: 'responsibly',
-    label: 'Using Omni responsibly',
+    label: 'Using Mevv responsibly',
     items: [
       {
         q: 'How accurate are the answers? Can AI make mistakes?',
-        a: 'AI can sound confident and still be wrong, especially on math, citations and recent events. Use Omni as a study aid and double-check anything important against your course materials.',
+        a: 'AI can sound confident and still be wrong, especially on math, citations and recent events. Use Mevv as a study aid and double-check anything important against your course materials.',
       },
       {
-        q: 'Is using Omni considered cheating?',
-        a: 'It depends on your school and course, so check your instructor\'s policy on AI tools. Omni is built for studying, with practice quizzes, flashcards and explanations, not for handing in AI-written work.',
+        q: 'Is using Mevv considered cheating?',
+        a: 'It depends on your school and course, so check your instructor\'s policy on AI tools. Mevv is built for studying, with practice quizzes, flashcards and explanations, not for handing in AI-written work.',
       },
     ],
   },
@@ -138,7 +138,7 @@ const FAQ = () => {
               Frequently asked questions
             </h2>
             <p className="mt-4 text-base text-slate-600 dark:text-slate-400 sm:text-lg">
-              Everything you need to know about Omni, credits and your data.
+              Everything you need to know about Mevv, credits and your data.
             </p>
           </div>
 

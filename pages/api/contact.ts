@@ -59,7 +59,7 @@ export default async function handler(
             from: `"${headerName}" <${process.env.EMAIL_FROM}>`,
             to: process.env.EMAIL_FROM,
             replyTo: headerEmail,
-            subject: `New message from ${headerName} via Omni Contact Form`,
+            subject: `New message from ${headerName} via Mevv Contact Form`,
             text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
             html: `
                 <h1>New Contact Form Submission</h1>

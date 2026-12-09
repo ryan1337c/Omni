@@ -37,7 +37,7 @@ export default async function SuccessPage({
 
         <h1 className="mt-5 text-3xl font-bold">Subscription successful</h1>
         <p className="mt-3 text-slate-600 dark:text-slate-300">
-          Welcome to Omni Pro. Your checkout has been completed.
+          Welcome to Mevv Pro. Your checkout has been completed.
         </p>
 
         {customerEmail && (
@@ -50,7 +50,7 @@ export default async function SuccessPage({
           href="/pages/home"
           className="mt-7 inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 px-5 py-3 font-semibold text-white transition hover:-translate-y-0.5"
         >
-          Continue to Omni
+          Continue to Mevv
         </Link>
       </section>
     </main>

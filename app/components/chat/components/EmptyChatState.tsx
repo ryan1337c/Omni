@@ -1,7 +1,5 @@
 "use client";
 
-import icon from "@/public/omni-logo.png";
-
 type EmptyChatStateProps = {
   children: React.ReactNode;
 };
@@ -13,9 +11,14 @@ export function EmptyChatState({ children }: EmptyChatStateProps) {
         <div className="text-center">
           <div className="inline-block">
             <img
-              src={icon.src}
+              src="/mevv-icon-light.png"
               alt="Custom Icon"
-              className="text-white w-24 h-24 sm:w-[150px] sm:h-[150px]"
+              className="text-white w-24 h-24 sm:w-[150px] sm:h-[150px] dark:hidden"
+            />
+            <img
+              src="/mevv-icon-dark.png"
+              alt="Custom Icon"
+              className="hidden text-white w-24 h-24 sm:w-[150px] sm:h-[150px] dark:block"
             />
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-700 dark:text-textDark">

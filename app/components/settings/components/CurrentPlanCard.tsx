@@ -33,7 +33,7 @@ export default function CurrentPlanCard({
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0 pr-6">
                 <p className="font-semibold capitalize text-slate-900 dark:text-white">
-                  Omni {billingSummary?.tier ?? tier}
+                  Mevv {billingSummary?.tier ?? tier}
                 </p>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                   {getPlanStatusText(billingSummary)}

@@ -48,7 +48,7 @@ export default function DeleteAccountDialog({
             Delete your account?
           </h3>
           <p className="mx-auto mt-2 max-w-sm text-center text-sm leading-6 text-slate-600 dark:text-slate-300">
-            This permanently removes your Omni account and cannot be
+            This permanently removes your Mevv account and cannot be
             reversed.
           </p>
 

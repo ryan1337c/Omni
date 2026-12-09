@@ -43,7 +43,7 @@ export default function UpgradeDialog({
             <Sparkles size={25} />
           </div>
           <p className="mt-5 text-xs font-bold uppercase tracking-wider text-violet-700 dark:text-indigo-300">
-            Omni Pro
+            Mevv Pro
           </p>
           <h3 className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
             Choose your billing cycle

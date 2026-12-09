@@ -302,10 +302,10 @@ const VibeTile = () => {
     <BentoTile
       title="Code Assisting"
       href="/pages/home"
-      linkLabel="Open Omni for code assisting"
+      linkLabel="Open Mevv for code assisting"
       className="h-[324px] min-h-[324px] md:col-span-2 lg:h-[360px] lg:min-h-[360px] lg:col-span-6"
     >
-      <p className="sr-only">Tell Omni what to write and it fills in the code for you.</p>
+      <p className="sr-only">Tell Mevv what to write and it fills in the code for you.</p>
 
       <div
         ref={stageRef}

@@ -30,7 +30,7 @@ const reviews = [
   {
     name: "Marco Rossi",
     username: "@marco_rossi_irl",
-    body: "I had five tabs open for studying: notes, ChatGPT, Quizlet, a PDF, and regret. Now it's just Omni. Okay, and maybe still a little regret.",
+    body: "I had five tabs open for studying: notes, ChatGPT, Quizlet, a PDF, and regret. Now it's just Mevv. Okay, and maybe still a little regret.",
     img: "/avatars/ashe.jpeg",
   },
   {

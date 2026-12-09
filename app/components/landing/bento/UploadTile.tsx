@@ -6,10 +6,10 @@ const UploadTile = () => (
   <BentoTile
     title="Upload and analyze files"
     href="/pages/home"
-    linkLabel="Open Omni to upload and analyze files"
+    linkLabel="Open Mevv to upload and analyze files"
     className="h-[324px] min-h-[324px] md:col-span-2 lg:h-[360px] lg:min-h-[360px] lg:col-span-6"
   >
-    <p className="sr-only">Drop in documents and Omni will analyze, summarize or transform them.</p>
+    <p className="sr-only">Drop in documents and Mevv will analyze, summarize or transform them.</p>
 
     {/* Soft glow behind the centre */}
     <div
