@@ -141,7 +141,7 @@ Developed by [Ryan Chen](https://github.com/ryan1337c).
 Built with Next.js, React, Tailwind CSS, and Supabase.
 
 ## Website Link
-https://omni-7y2c.vercel.app/ 
+https://www.mevv.app/
 
 ## License
 Copyright © 2026 Ryan Chen. All rights reserved.
