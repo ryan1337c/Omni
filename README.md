@@ -1,7 +1,7 @@
 <h1 align="center">
   <br>
   <a href="https://github.com/ryan1337c/Mevv">
-    <img src="https://raw.githubusercontent.com/ryan1337c/Mevv/master/assets/mevv-icon-light-coral.png" alt="Mevv" width="200">
+    <img src="https://raw.githubusercontent.com/ryan1337c/Mevv/master/assets/mevv-icon-light-coral.png" alt="Mevv" width="200" style="border-radius: 24px;">
   </a>
   <br>
   Mevv
