@@ -13,12 +13,12 @@ export function EmptyChatState({ children }: EmptyChatStateProps) {
             <img
               src="/mevv-icon-light.png"
               alt="Custom Icon"
-              className="text-white w-24 h-24 sm:w-[150px] sm:h-[150px] dark:hidden"
+              className="text-white w-16 h-16 sm:w-24 sm:h-24 rounded-2xl sm:rounded-3xl mb-6 dark:hidden"
             />
             <img
               src="/mevv-icon-dark.png"
               alt="Custom Icon"
-              className="hidden text-white w-24 h-24 sm:w-[150px] sm:h-[150px] dark:block"
+              className="hidden text-white w-16 h-16 sm:w-24 sm:h-24 rounded-2xl sm:rounded-3xl mb-6 dark:block"
             />
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-700 dark:text-textDark">
