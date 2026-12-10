@@ -38,12 +38,12 @@ const EMPHASIS_CLASS: Record<ChipEmphasis, string> = {
 };
 
 const MATCH_CLASS = {
-  yes: 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-btnDark/35 dark:bg-btnDark/15 dark:text-indigo-300',
+  yes: 'border-coral-200 bg-coral-50 text-coral-700 dark:border-btnDark/35 dark:bg-btnDark/15 dark:text-indigo-300',
   no: 'border-dashed border-slate-300 text-slate-700 dark:border-slate-600 dark:text-slate-300',
 } as const;
 
 const MATCH_EMPHASIS_CLASS: Record<ChipEmphasis, string> = {
-  ring: 'ring-2 ring-btnDark ring-offset-2 ring-offset-white dark:ring-indigo-300 dark:ring-offset-slate-800',
+  ring: 'ring-2 ring-coral-500 ring-offset-2 ring-offset-white dark:ring-indigo-300 dark:ring-offset-slate-800',
   dim: 'opacity-40',
 };
 

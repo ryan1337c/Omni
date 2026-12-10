@@ -97,7 +97,7 @@ const ResumeBuild = ({ isProcessing, setIsProcessing }: ResumeBuildProps) => {
               animate-slide-down
             "
           >
-            <FiLoader className="w-5 h-5 animate-spin text-violet-600 dark:text-violet-400" />
+            <FiLoader className="w-5 h-5 animate-spin text-coral-600 dark:text-violet-400" />
             <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
               Tailoring your resume, please wait...
             </p>

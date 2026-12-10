@@ -76,7 +76,7 @@ export default function RenameModal({
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
             maxLength={MAX_TITLE_LENGTH}
-            className="w-full px-3 py-2 border dark:border-gray-700 border-gray-300 rounded-lg focus:ring-1 focus:ring-violet-300 focus:border-violet-500 [color-scheme:light]
+            className="w-full px-3 py-2 border dark:border-gray-700 border-gray-300 rounded-lg focus:ring-1 focus:ring-coral-300 focus:border-coral-500 [color-scheme:light]
             dark:text-gray-200 dark:bg-slate-800 dark:focus:ring-btnDark dark:focus:border-btnDark"
             placeholder="Enter a new title"
           />
@@ -100,7 +100,7 @@ export default function RenameModal({
           </button>
           <button 
             onClick={handleSubmit}
-            className="px-4 py-2 text-sm font-medium text-white rounded-lg bg-violet-600 hover:bg-violet-700 dark:bg-btnDark dark:hover:brightness-[.9] "
+            className="px-4 py-2 text-sm font-medium text-white rounded-lg bg-coral-600 hover:bg-coral-700 dark:bg-btnDark dark:hover:brightness-[.9] "
           >
             Save
           </button>

@@ -237,7 +237,7 @@ export default function FlashcardsView(props: FlashcardsViewProps) {
           <div className={`flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-grabbing transition-all duration-150 ${
             overCrumb ? "w-32 opacity-40 scale-90" : "w-56 opacity-100"
           }`}>
-            <div className={`p-2 rounded-lg ${activeItem.type === "folder" ? "bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400" : "bg-violet-100 text-violet-600 dark:bg-btnDark/20 dark:text-indigo-300"}`}>
+            <div className={`p-2 rounded-lg ${activeItem.type === "folder" ? "bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400" : "bg-coral-100 text-coral-600 dark:bg-btnDark/20 dark:text-indigo-300"}`}>
               {activeItem.type === "folder" ? <Folder size={18} /> : <Files size={18} />}
             </div>
             <span className="font-bold text-sm line-clamp-1">{activeItem.title}</span>

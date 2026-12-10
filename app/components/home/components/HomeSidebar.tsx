@@ -107,7 +107,7 @@ function HomeSidebar({
             <SidebarTooltip text="New Chat" isSidebarExpanded={isSidebarExpanded}>
               <button
                 disabled={isProcessing}
-                className={`w-full group flex p-3 rounded-lg text-sm font-medium text-slate-700 dark:text-textDark hover:bg-violet-200 dark:hover:bg-white/10 transition-colors duration-300 justify-start`}
+                className={`w-full group flex p-3 rounded-lg text-sm font-medium text-slate-700 dark:text-textDark hover:bg-coral-200 dark:hover:bg-white/10 transition-colors duration-300 justify-start`}
                 onClick={onNewChat}
               >
                 <div className="flex items-center gap-3">
@@ -116,7 +116,7 @@ function HomeSidebar({
                     style={{ width: 24, height: 24 }}
                   >
                     <FaCircle
-                      className="absolute transition-transform duration-300 ease-in-out group-hover:scale-110 [--plus-bg:#8b5cf6] dark:[--plus-bg:#6366F1]"
+                      className="absolute transition-transform duration-300 ease-in-out group-hover:scale-110 [--plus-bg:#E2553A] dark:[--plus-bg:#6366F1]"
                       color={"var(--plus-bg)"}
                       size={24}
                     />
@@ -189,7 +189,7 @@ function HomeSidebar({
                   <LockKeyhole
                     size={14}
                     aria-label="Pro feature"
-                    className={`ml-auto flex-shrink-0 text-violet-600 dark:text-indigo-300 transition-opacity duration-300 ${isSidebarExpanded ? "opacity-100" : "opacity-0"}`}
+                    className={`ml-auto flex-shrink-0 text-coral-600 dark:text-indigo-300 transition-opacity duration-300 ${isSidebarExpanded ? "opacity-100" : "opacity-0"}`}
                   />
                 )}
               </div>
@@ -221,7 +221,7 @@ function HomeSidebar({
                   <LockKeyhole
                     size={14}
                     aria-label="Pro feature"
-                    className={`ml-auto flex-shrink-0 text-violet-600 dark:text-indigo-300 transition-opacity duration-300 ${isSidebarExpanded ? "opacity-100" : "opacity-0"}`}
+                    className={`ml-auto flex-shrink-0 text-coral-600 dark:text-indigo-300 transition-opacity duration-300 ${isSidebarExpanded ? "opacity-100" : "opacity-0"}`}
                   />
                 )}
               </div>
@@ -256,7 +256,7 @@ function HomeSidebar({
                   <LockKeyhole
                     size={14}
                     aria-label="Pro feature"
-                    className={`ml-auto flex-shrink-0 text-violet-600 dark:text-indigo-300 transition-opacity duration-300 ${isSidebarExpanded ? "opacity-100" : "opacity-0"}`}
+                    className={`ml-auto flex-shrink-0 text-coral-600 dark:text-indigo-300 transition-opacity duration-300 ${isSidebarExpanded ? "opacity-100" : "opacity-0"}`}
                   />
                 )}
               </div>

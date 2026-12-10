@@ -77,7 +77,7 @@ export default function GenerationModalShell({
       >
         {isProcessing && (
           <div className="absolute inset-0 z-[60] bg-white/60 dark:bg-slate-950/70 backdrop-blur-[1px] flex flex-col items-center justify-center animate-fade-in">
-            <Loader2 className="h-10 w-10 text-violet-600 dark:text-btnDark animate-spin mb-3" />
+            <Loader2 className="h-10 w-10 text-coral-600 dark:text-btnDark animate-spin mb-3" />
             <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
               {processingLabel}
             </p>

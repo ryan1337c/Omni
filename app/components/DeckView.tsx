@@ -85,7 +85,7 @@ export default function DeckView({ deckTitle, cards, onExit }: DeckViewProps) {
          <div className="flex items-center gap-3 w-full sm:w-auto pl-11 sm:pl-0">
              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wide hidden sm:inline">Progress</span>
              <div className="w-full sm:w-32 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                <div className="h-full bg-violet-600 dark:bg-btnDark transition-all duration-300 ease-out" style={{ width: `${((currentIndex + 1) / cards.length) * 100}%` }} />
+                <div className="h-full bg-coral-600 dark:bg-btnDark transition-all duration-300 ease-out" style={{ width: `${((currentIndex + 1) / cards.length) * 100}%` }} />
              </div>
          </div>
       </div>
@@ -112,8 +112,8 @@ export default function DeckView({ deckTitle, cards, onExit }: DeckViewProps) {
                         )}
                     </div>
                     {/* BACK */}
-                    <div className="absolute inset-0 backface-hidden rotate-y-180 w-full h-full bg-slate-50 dark:bg-slate-900 rounded-2xl shadow-xl border-2 border-violet-500 dark:border-btnDark dark:ring-2 dark:ring-btnDark/40 flex flex-col items-center justify-center p-8 md:p-12 text-center">
-                        <span className="absolute top-6 left-6 text-xs font-bold text-violet-600 dark:text-indigo-200 uppercase tracking-wider">Answer</span>
+                    <div className="absolute inset-0 backface-hidden rotate-y-180 w-full h-full bg-slate-50 dark:bg-slate-900 rounded-2xl shadow-xl border-2 border-coral-500 dark:border-btnDark dark:ring-2 dark:ring-btnDark/40 flex flex-col items-center justify-center p-8 md:p-12 text-center">
+                        <span className="absolute top-6 left-6 text-xs font-bold text-coral-600 dark:text-indigo-200 uppercase tracking-wider">Answer</span>
                         <p className="text-lg md:text-2xl font-medium text-slate-700 dark:text-slate-200 leading-relaxed select-none">
                             {currentCard.answer}
                         </p>
@@ -139,7 +139,7 @@ export default function DeckView({ deckTitle, cards, onExit }: DeckViewProps) {
             <button 
                 onClick={handleNext} 
                 disabled={currentIndex === cards.length - 1 || isAnimating} 
-                className="p-4 rounded-full bg-white dark:bg-slate-800 text-violet-600 dark:text-indigo-200 shadow-md border border-slate-200 dark:border-slate-700 hover:bg-violet-50 dark:hover:bg-btnDark/15 dark:hover:border-btnDark disabled:opacity-30 disabled:cursor-not-allowed transition-all active:scale-95 flex-shrink-0"
+                className="p-4 rounded-full bg-white dark:bg-slate-800 text-coral-600 dark:text-indigo-200 shadow-md border border-slate-200 dark:border-slate-700 hover:bg-coral-50 dark:hover:bg-btnDark/15 dark:hover:border-btnDark disabled:opacity-30 disabled:cursor-not-allowed transition-all active:scale-95 flex-shrink-0"
             >
                 <ChevronRight size={24} />
             </button>

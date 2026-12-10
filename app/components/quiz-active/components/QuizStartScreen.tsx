@@ -23,7 +23,7 @@ export default function QuizStartScreen({
   return (
     <div className="flex flex-col h-full w-full bg-slate-50 dark:bg-slate-950 items-center justify-center p-4 md:p-6 animate-fade-in">
       <div className="max-w-2xl w-full bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-btnDark/30 dark:shadow-[0_0_25px_3px_rgba(99,102,241,0.18)] overflow-hidden flex flex-col max-h-[85vh]">
-        <div className="h-32 md:h-40 bg-gradient-to-r from-violet-600 to-indigo-600 dark:bg-gradient-to-b dark:from-indigo-500/40 dark:to-indigo-950 relative shrink-0">
+        <div className="h-32 md:h-40 bg-gradient-to-r from-[#F0704F] to-[#D2432B] dark:bg-gradient-to-b dark:from-indigo-500/40 dark:to-indigo-950 relative shrink-0">
           <div className="absolute inset-0 overflow-y-auto custom-scrollbar z-10">
             <div className="min-h-full w-full flex items-center justify-center p-6">
               <h1 className="text-2xl md:text-3xl font-bold text-white text-center break-words leading-tight">
@@ -55,7 +55,7 @@ export default function QuizStartScreen({
             </button>
             <button
               onClick={onStart}
-              className="px-8 py-3 rounded-xl bg-violet-600 hover:bg-violet-700 dark:bg-btnDark dark:hover:brightness-[.9] text-white font-bold shadow-lg hover:shadow-xl transition-all"
+              className="px-8 py-3 rounded-xl bg-coral-600 hover:bg-coral-700 dark:bg-btnDark dark:hover:brightness-[.9] text-white font-bold shadow-lg hover:shadow-xl transition-all"
             >
               Begin Quiz
             </button>

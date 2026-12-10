@@ -47,7 +47,7 @@ export default function ChatsView({
                 <button
                     onClick={onNewChat}
                     disabled={isProcessing}
-                    className="flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium shadow-md hover:shadow-lg text-white bg-violet-600 hover:bg-violet-700 dark:bg-btnDark dark:hover:brightness-[.9] disabled:opacity-50 transition-all rounded-lg"
+                    className="flex items-center justify-center gap-2 px-5 py-3 text-sm font-medium shadow-md hover:shadow-lg text-white bg-coral-600 hover:bg-coral-700 dark:bg-btnDark dark:hover:brightness-[.9] disabled:opacity-50 transition-all rounded-lg"
                 >
                     <FiPlus size={20} />
                     <span>New Chat</span>
@@ -95,7 +95,7 @@ export default function ChatsView({
                                 className="w-full flex items-center gap-2 p-4 rounded-lg transition-colors group disabled:opacity-50
                                             border border-slate-200 dark:border-slate-700
                                             hover:bg-slate-50 dark:hover:bg-slate-700/50
-                                            hover:border-violet-500 dark:hover:border-white/15"
+                                            hover:border-coral-500 dark:hover:border-white/15"
                             >
                                 <button
                                     key={chat.chat_id}
@@ -105,7 +105,7 @@ export default function ChatsView({
                                 >
                                     <h2 className="font-semibold truncate mb-1 
                                                 text-slate-800 dark:text-gray-200 
-                                                group-hover:text-violet-600 dark:group-hover:text-white">
+                                                group-hover:text-coral-600 dark:group-hover:text-white">
                                         {chatTitle}
                                     </h2>
                                     <p className="text-sm truncate capitalize text-slate-500 dark:text-gray-400">

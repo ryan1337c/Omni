@@ -27,7 +27,7 @@ export default function GenerationModalFooter({
       <button
         onClick={onSubmit}
         disabled={isProcessing}
-        className="px-5 py-2.5 rounded-xl text-sm font-medium text-white bg-violet-600 hover:bg-violet-700 dark:bg-btnDark dark:hover:bg-btnDarkHover disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg transition-all"
+        className="px-5 py-2.5 rounded-xl text-sm font-medium text-white bg-coral-600 hover:bg-coral-700 dark:bg-btnDark dark:hover:bg-btnDarkHover disabled:opacity-50 disabled:cursor-not-allowed shadow-md hover:shadow-lg transition-all"
       >
         {isProcessing
           ? editMode

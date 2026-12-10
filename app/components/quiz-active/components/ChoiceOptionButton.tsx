@@ -60,14 +60,14 @@ export default function ChoiceOptionButton({
 
     if (isSelected) {
       containerClass +=
-        "border-violet-600 bg-violet-50 dark:bg-btnDark/15 dark:border-btnDark";
-      circleClass = "border-violet-600 dark:border-btnDark bg-white dark:bg-slate-800";
-      textClass = "text-violet-900 dark:text-white font-medium";
+        "border-coral-600 bg-coral-50 dark:bg-btnDark/15 dark:border-btnDark";
+      circleClass = "border-coral-600 dark:border-btnDark bg-white dark:bg-slate-800";
+      textClass = "text-coral-900 dark:text-white font-medium";
     } else {
       containerClass +=
-        "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-violet-300 dark:hover:border-btnDark/60";
+        "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-coral-300 dark:hover:border-btnDark/60";
       circleClass =
-        "border-slate-300 dark:border-slate-600 group-hover:border-violet-400 dark:group-hover:border-btnDark";
+        "border-slate-300 dark:border-slate-600 group-hover:border-coral-400 dark:group-hover:border-btnDark";
       textClass = "text-slate-700 dark:text-slate-300";
     }
   }
@@ -91,7 +91,7 @@ export default function ChoiceOptionButton({
             icon ||
             (isSelected && <div className="w-3 h-3 rounded-full bg-slate-400" />)
           ) : isSelected ? (
-            <div className="w-3 h-3 rounded-full bg-violet-600 dark:bg-btnDark"></div>
+            <div className="w-3 h-3 rounded-full bg-coral-600 dark:bg-btnDark"></div>
           ) : (
             <span className="text-transparent text-xs">A</span>
           )}

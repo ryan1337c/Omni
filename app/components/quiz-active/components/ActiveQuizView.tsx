@@ -165,7 +165,7 @@ export default function ActiveQuizView({
             className={`flex items-center gap-2 px-5 md:px-6 py-2 md:py-2.5 text-white rounded-lg font-medium shadow-md transition-all text-sm md:text-base ${
               isSubmitted
                 ? "bg-slate-700 hover:bg-slate-800"
-                : "bg-violet-600 hover:bg-violet-700 dark:bg-btnDark dark:hover:brightness-[.9]"
+                : "bg-coral-600 hover:bg-coral-700 dark:bg-btnDark dark:hover:brightness-[.9]"
             }`}
           >
             {currentQuestionIndex === questions.length - 1

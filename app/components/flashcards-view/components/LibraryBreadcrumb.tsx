@@ -39,8 +39,8 @@ function Crumb({
     <button
       ref={setNodeRef}
       onClick={onClick}
-      className={`px-1.5 py-0.5 rounded-md text-violet-600 dark:text-indigo-200 hover:opacity-70 dark:hover:bg-btnDark/15 transition-all ${
-        isOver ? "ring-2 ring-violet-500 dark:ring-btnDark bg-violet-50 dark:bg-btnDark/15" : ""
+      className={`px-1.5 py-0.5 rounded-md text-coral-600 dark:text-indigo-200 hover:opacity-70 dark:hover:bg-btnDark/15 transition-all ${
+        isOver ? "ring-2 ring-coral-500 dark:ring-btnDark bg-coral-50 dark:bg-btnDark/15" : ""
       }`}
     >
       {label}

@@ -75,7 +75,7 @@ export default function KeywordChipPopover({ label, chip, alternatives = [], cla
           if (!wrapperRef.current?.contains(event.relatedTarget as Node | null)) setOpen(false);
         }}
         className={`rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 dark:focus-visible:ring-offset-slate-800 ${
-          look === 'match' ? 'focus-visible:ring-btnDark' : 'focus-visible:ring-sky-500'
+          look === 'match' ? 'focus-visible:ring-coral-500 dark:focus-visible:ring-btnDark' : 'focus-visible:ring-sky-500'
         }`}
       >
         <KeywordTag label={label} band={chip.band} srLabel={chip.srLabel} required={chip.required} implied={chip.implied} emphasis={emphasis} look={look} matched={matched} />

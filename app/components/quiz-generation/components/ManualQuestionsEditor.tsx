@@ -117,7 +117,7 @@ function FigureField({
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={isProcessing}
-          className="text-xs font-medium text-violet-600 dark:text-btnDark hover:underline flex items-center gap-1 disabled:opacity-50 disabled:no-underline"
+          className="text-xs font-medium text-coral-600 dark:text-btnDark hover:underline flex items-center gap-1 disabled:opacity-50 disabled:no-underline"
         >
           <ImagePlus size={12} /> Add figure
         </button>
@@ -157,7 +157,7 @@ function ExplanationField({
       <button
         onClick={() => setIsExpanded(true)}
         disabled={isProcessing}
-        className="ml-7 text-xs font-medium text-violet-600 dark:text-btnDark hover:underline flex items-center gap-1 mt-2 disabled:opacity-50 disabled:no-underline"
+        className="ml-7 text-xs font-medium text-coral-600 dark:text-btnDark hover:underline flex items-center gap-1 mt-2 disabled:opacity-50 disabled:no-underline"
       >
         <Plus size={12} /> Add explanation
       </button>
@@ -265,7 +265,7 @@ export default function ManualQuestionsEditor({
                     disabled={isProcessing}
                     className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors disabled:opacity-50 ${
                       q.type === "multiple_choice"
-                        ? "bg-violet-100 text-violet-700 border-violet-200 dark:bg-btnDark dark:text-white dark:border-btnDark"
+                        ? "bg-coral-100 text-coral-700 border-coral-200 dark:bg-btnDark dark:text-white dark:border-btnDark"
                         : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700"
                     }`}
                   >
@@ -276,7 +276,7 @@ export default function ManualQuestionsEditor({
                     disabled={isProcessing}
                     className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors disabled:opacity-50 ${
                       q.type === "short_answer"
-                        ? "bg-violet-100 text-violet-700 border-violet-200 dark:bg-btnDark dark:text-white dark:border-btnDark"
+                        ? "bg-coral-100 text-coral-700 border-coral-200 dark:bg-btnDark dark:text-white dark:border-btnDark"
                         : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700"
                     }`}
                   >
@@ -354,7 +354,7 @@ export default function ManualQuestionsEditor({
                     <button
                       onClick={() => onAddOption(q.id)}
                       disabled={isProcessing}
-                      className="ml-7 text-xs font-medium text-violet-600 dark:text-btnDark hover:underline flex items-center gap-1 mt-2 disabled:opacity-50 disabled:no-underline"
+                      className="ml-7 text-xs font-medium text-coral-600 dark:text-btnDark hover:underline flex items-center gap-1 mt-2 disabled:opacity-50 disabled:no-underline"
                     >
                       <Plus size={12} /> Add Option
                     </button>
@@ -375,7 +375,7 @@ export default function ManualQuestionsEditor({
       <button
         onClick={onAddQuestion}
         disabled={isProcessing || questions.length >= QUESTION_LIMIT}
-        className="w-full py-3 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-center gap-2 text-slate-500 dark:text-slate-400 font-medium hover:border-violet-300 dark:hover:border-btnDark hover:text-violet-600 dark:hover:text-indigo-200 hover:bg-slate-50 dark:hover:bg-btnDark/10 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full py-3 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-xl flex items-center justify-center gap-2 text-slate-500 dark:text-slate-400 font-medium hover:border-coral-300 dark:hover:border-btnDark hover:text-coral-600 dark:hover:text-indigo-200 hover:bg-slate-50 dark:hover:bg-btnDark/10 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <Plus size={18} />
         Add Question

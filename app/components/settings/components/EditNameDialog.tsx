@@ -59,7 +59,7 @@ export default function EditNameDialog({
           value={nameDraft}
           onChange={(event) => onNameDraftChange(event.target.value)}
           disabled={isSavingName}
-          className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+          className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-coral-500 focus:ring-2 focus:ring-coral-500/20 dark:focus:ring-violet-500/20 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
         />
         <p className="mt-1 text-right text-xs text-slate-400">
           {nameDraft.length}/{MAX_DISPLAY_NAME_LENGTH}
@@ -83,7 +83,7 @@ export default function EditNameDialog({
           <button
             type="submit"
             disabled={isSavingName || !nameDraft.trim()}
-            className="rounded-full bg-violet-600 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-violet-700 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-btnDark dark:hover:bg-btnDarkHover"
+            className="rounded-full bg-coral-600 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-coral-700 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-btnDark dark:hover:bg-btnDarkHover"
           >
             {isSavingName ? "Saving..." : "Save"}
           </button>

@@ -39,7 +39,7 @@ export default function CreationModeToggle({
               onClick={() => onChange(segmentMode)}
               className={`flex items-center gap-2 px-4 py-1.5 rounded-lg text-sm font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
                 isSelected
-                  ? "bg-white text-violet-700 shadow-sm dark:bg-btnDark dark:text-white"
+                  ? "bg-white text-coral-700 shadow-sm dark:bg-btnDark dark:text-white"
                   : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
               }`}
             >

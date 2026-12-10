@@ -117,7 +117,7 @@ export default function AnalysisPanel({
         </div>
 
         {isKeywordFallback && (
-          <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2.5 dark:border-btnDark/40 dark:bg-btnDark/15">
+          <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2.5 rounded-lg border border-coral-200 bg-coral-50 px-3 py-2.5 dark:border-btnDark/40 dark:bg-btnDark/15">
             <div className="min-w-[min(100%,13rem)] flex-1">
               <p className="text-balance text-xs font-semibold text-slate-900 dark:text-white">
                 Quick score: keyword match (AI scoring unavailable)
@@ -135,7 +135,7 @@ export default function AnalysisPanel({
               disabled={isScoring}
               aria-busy={isScoring}
               title={isScoring ? 'Scoring your resume' : 'Try meaning-based scoring again'}
-              className={`inline-flex flex-shrink-0 items-center gap-1.5 rounded-md border border-indigo-300 bg-white px-3 py-1.5 text-xs font-semibold text-indigo-700 shadow-sm transition-colors hover:bg-indigo-50 disabled:opacity-50 dark:border-btnDark/45 dark:bg-btnDark/15 dark:text-indigo-300 dark:hover:bg-btnDark/25 ${
+              className={`inline-flex flex-shrink-0 items-center gap-1.5 rounded-md border border-coral-300 bg-white px-3 py-1.5 text-xs font-semibold text-coral-700 shadow-sm transition-colors hover:bg-coral-50 disabled:opacity-50 dark:border-btnDark/45 dark:bg-btnDark/15 dark:text-indigo-300 dark:hover:bg-btnDark/25 ${
                 isScoring ? 'disabled:cursor-wait' : 'disabled:cursor-not-allowed'
               }`}
             >
@@ -154,7 +154,7 @@ export default function AnalysisPanel({
         <section
           className={
             isKeywordFallback
-              ? 'rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-3.5 dark:border-btnDark/40 dark:bg-btnDark/15'
+              ? 'rounded-lg border border-coral-200 bg-coral-50 px-4 py-3.5 dark:border-btnDark/40 dark:bg-btnDark/15'
               : 'rounded-lg border border-yellow-400/80 bg-yellow-50 px-4 py-3.5 dark:border-yellow-400/50 dark:bg-yellow-950/40'
           }
         >
@@ -163,7 +163,7 @@ export default function AnalysisPanel({
               <span
                 className={
                   isKeywordFallback
-                    ? 'inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-btnDark text-[11px] font-bold leading-none text-white'
+                    ? 'inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-coral-500 dark:bg-btnDark text-[11px] font-bold leading-none text-white'
                     : 'inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-yellow-400 text-[11px] font-bold leading-none text-slate-900'
                 }
                 aria-hidden
@@ -175,7 +175,7 @@ export default function AnalysisPanel({
             <span
               className={
                 isKeywordFallback
-                  ? 'flex-shrink-0 rounded-full border border-indigo-200 bg-indigo-100/80 px-2 py-0.5 text-xs font-medium tabular-nums text-indigo-800 dark:border-btnDark/25 dark:bg-btnDark/20 dark:text-indigo-200'
+                  ? 'flex-shrink-0 rounded-full border border-coral-200 bg-coral-100/80 px-2 py-0.5 text-xs font-medium tabular-nums text-coral-800 dark:border-btnDark/25 dark:bg-btnDark/20 dark:text-indigo-200'
                   : 'flex-shrink-0 rounded-full border border-yellow-400/40 bg-yellow-100/80 px-2 py-0.5 text-xs font-medium tabular-nums text-slate-700 dark:border-yellow-400/20 dark:bg-yellow-900/40 dark:text-gray-300'
               }
             >
@@ -186,7 +186,7 @@ export default function AnalysisPanel({
           <label
             className={
               isKeywordFallback
-                ? 'mt-3 flex items-center justify-between gap-3 border-t border-indigo-200 pt-3 text-sm font-medium text-slate-800 dark:border-btnDark/25 dark:text-gray-100'
+                ? 'mt-3 flex items-center justify-between gap-3 border-t border-coral-200 pt-3 text-sm font-medium text-slate-800 dark:border-btnDark/25 dark:text-gray-100'
                 : 'mt-3 flex items-center justify-between gap-3 border-t border-yellow-300/80 pt-3 text-sm font-medium text-slate-800 dark:border-yellow-400/20 dark:text-gray-100'
             }
           >

@@ -1,8 +1,8 @@
 'use client'
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link';
-import { FaRobot, FaEye, FaEyeSlash } from "react-icons/fa";
-import { IoIosArrowRoundBack } from "react-icons/io";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { ChevronLeft } from "lucide-react";
 import { AuthServices } from '@/lib/authServices';
 import { MAX_EMAIL_LENGTH, MAX_PASSWORD_LENGTH } from '@/lib/inputLimits';
 import googleButtonLight from './assets/google_signin_buttons/web/1x/btn_google_signin_light_normal_web.png';
@@ -12,7 +12,6 @@ const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState('');
-  const [backing, setBacking] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
 
@@ -74,14 +73,10 @@ const Login = () => {
           <Link 
             href={`/`} 
             tabIndex={isProcessing ? -1 : 0}
-            className={`flex items-center gap-2 text-xl font-bold text-slate-800 dark:text-white ${isProcessing ? 'pointer-events-none opacity-50' : ''}`}
-            onMouseEnter={() => setBacking(true)} 
-            onMouseLeave={() => setBacking(false)}
+            className={`group flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-coral-600 dark:text-gray-300 dark:hover:text-white ${isProcessing ? 'pointer-events-none opacity-50' : ''}`}
           >
-            <div className={`transition-all duration-300 ${backing ? 'w-10 opacity-100' : 'w-0 opacity-0'}`}>
-              <IoIosArrowRoundBack size={40} className="transition-transform duration-300 group-hover:-translate-x-1" />
-            </div>
-            <FaRobot size={40} className="transition-transform duration-300" />
+            <ChevronLeft size={18} aria-hidden="true" className="transition-transform duration-200 group-hover:-translate-x-0.5" />
+            Back
           </Link>
         </div>
 
@@ -108,7 +103,7 @@ const Login = () => {
                     required 
                     maxLength={MAX_EMAIL_LENGTH}
                     onChange={(e) => setEmail(e.target.value)}
-                    className={`block w-full rounded-md border-0 py-2 px-3 shadow-sm ring-1 ring-inset sm:text-sm focus:ring-1 focus:ring-inset bg-white text-black ring-slate-300 focus:ring-violet-300 dark:bg-slate-800 dark:text-white dark:ring-slate-600 dark:focus:ring-btnDark appearance-none 
+                    className={`block w-full rounded-md border-0 py-2 px-3 shadow-sm ring-1 ring-inset sm:text-sm focus:ring-1 focus:ring-inset bg-white text-black ring-slate-300 focus:ring-coral-300 dark:bg-slate-800 dark:text-white dark:ring-slate-600 dark:focus:ring-btnDark appearance-none 
                       ${isProcessing ? 'opacity-50 pointer-events-none' : '' }`}
                   />
                 </div>
@@ -121,7 +116,7 @@ const Login = () => {
                     <Link 
                       href='./recovery/forgotPassword' 
                       tabIndex={isProcessing ? -1 : 0}
-                      className={`font-semibold text-violet-600 hover:text-violet-500 dark:text-indigo-300 dark:hover:text-indigo-200 ${isProcessing ? 'pointer-events-none opacity-50' : ''}`}
+                      className={`font-semibold text-coral-600 hover:text-coral-500 dark:text-indigo-300 dark:hover:text-indigo-200 ${isProcessing ? 'pointer-events-none opacity-50' : ''}`}
                     >
                       Forgot password?
                     </Link>
@@ -137,7 +132,7 @@ const Login = () => {
                     required
                     maxLength={MAX_PASSWORD_LENGTH}
                     autoComplete='off'
-                    className={`block w-full rounded-md border-0 py-2 px-3 shadow-sm ring-1 ring-inset sm:text-sm pr-10 focus:ring-1 focus:ring-inset bg-white text-black ring-slate-300 focus:ring-violet-300 dark:bg-slate-800 dark:text-white dark:ring-slate-600 dark:focus:ring-btnDark appearance-none
+                    className={`block w-full rounded-md border-0 py-2 px-3 shadow-sm ring-1 ring-inset sm:text-sm pr-10 focus:ring-1 focus:ring-inset bg-white text-black ring-slate-300 focus:ring-coral-300 dark:bg-slate-800 dark:text-white dark:ring-slate-600 dark:focus:ring-btnDark appearance-none
                       ${isProcessing ? 'opacity-70 pointer-events-none' : ''}`}
                   />
                   <button
@@ -156,7 +151,7 @@ const Login = () => {
                 <button 
                 type='submit' 
                 disabled={isProcessing}
-                className={`w-full justify-center rounded-md py-2 px-4 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 bg-violet-600 hover:bg-violet-700 dark:bg-indigo-500 dark:hover:bg-indigo-400
+                className={`w-full justify-center rounded-md py-2 px-4 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral-600 bg-coral-600 hover:bg-coral-700 dark:bg-indigo-500 dark:hover:bg-indigo-400
                 ${isProcessing ? 'opacity-70 pointer-events-none' : ''}`}>
                   Sign In
                 </button>
@@ -165,7 +160,7 @@ const Login = () => {
                   <Link 
                     href='./register' 
                     tabIndex={isProcessing ? -1 : 0}
-                    className={`font-semibold ml-1 text-violet-600 hover:text-violet-500 dark:text-indigo-300 dark:hover:text-indigo-200 ${isProcessing ? 'pointer-events-none opacity-50' : ''}`}
+                    className={`font-semibold ml-1 text-coral-600 hover:text-coral-500 dark:text-indigo-300 dark:hover:text-indigo-200 ${isProcessing ? 'pointer-events-none opacity-50' : ''}`}
                   >
                     Sign Up
                   </Link>
@@ -187,40 +182,12 @@ const Login = () => {
         <div className="flex-1 bg-white border hidden border-zinc-50 md:flex md:justify-center md:items-center h-screen">
           <div className="text-center">
             {/* SVG Content remains unchanged as it was hardcoded to a specific color */}
-            <svg className="ghost" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px"
-              width="150.433px" height="155.743px" viewBox="0 0 127.433 132.743" >
-              <path fill="#a78bfa" d="M116.223,125.064c1.032-1.183,1.323-2.73,1.391-3.747V54.76c0,0-4.625-34.875-36.125-44.375
-                s-66,6.625-72.125,44l-0.781,63.219c0.062,4.197,1.105,6.177,1.808,7.006c1.94,1.811,5.408,3.465,10.099-0.6
-                c7.5-6.5,8.375-10,12.75-6.875s5.875,9.75,13.625,9.25s12.75-9,13.75-9.625s4.375-1.875,7,1.25s5.375,8.25,12.875,7.875
-                s12.625-8.375,12.625-8.375s2.25-3.875,7.25,0.375s7.625,9.75,14.375,8.125C114.739,126.01,115.412,125.902,116.223,125.064z"/>
-              <circle fill="#1e293b" cx="86.238" cy="57.885" r="6.667"/>
-              <circle fill="#1e293b" cx="40.072" cy="57.885" r="6.667"/>
-              <path fill="#1e293b" d="M71.916,62.782c0.05-1.108-0.809-2.046-1.917-2.095c-0.673-0.03-1.28,0.279-1.667,0.771
-                c-0.758,0.766-2.483,2.235-4.696,2.358c-1.696,0.094-3.438-0.625-5.191-2.137c-0.003-0.003-0.007-0.006-0.011-0.009l0.002,0.005
-                c-0.332-0.294-0.757-0.488-1.235-0.509c-1.108-0.049-2.046,0.809-2.095,1.917c-0.032,0.724,0.327,1.37,0.887,1.749
-                c-0.001,0-0.002-0.001-0.003-0.001c2.221,1.871,4.536,2.88,6.912,2.986c0.333,0.014,0.67,0.012,1.007-0.01
-                c3.163-0.191,5.572-1.942,6.888-3.166l0.452-0.453c0.021-0.019,0.04-0.041,0.06-0.061l0.034-0.034
-                c-0.007,0.007-0.015,0.014-0.021,0.02C71.666,63.771,71.892,63.307,71.916,62.782z"/>
-              <circle fill="#a78bfa" stroke="#a78bfa" strokeMiterlimit="10" cx="18.614" cy="99.426" r="3.292"/>
-              <circle fill="#a78bfa" stroke="#a78bfa" strokeMiterlimit="10" cx="95.364" cy="28.676" r="3.291"/>
-              <circle fill="#a78bfa" stroke="#a78bfa" strokeMiterlimit="10" cx="24.739" cy="93.551" r="2.667"/>
-              <circle fill="#a78bfa" stroke="#a78bfa" strokeMiterlimit="10" cx="101.489" cy="33.051" r="2.666"/>
-              <circle fill="#a78bfa" stroke="#a78bfa" strokeMiterlimit="10" cx="18.738" cy="87.717" r="2.833"/>
-              <path fill="#a78bfa" stroke="#a78bfa" strokeMiterlimit="10" d="M116.279,55.814c-0.021-0.286-2.323-28.744-30.221-41.012
-                c-7.806-3.433-15.777-5.173-23.691-5.173c-16.889,0-30.283,7.783-37.187,15.067c-9.229,9.736-13.84,26.712-14.191,30.259
-                l-0.748,62.332c0.149,2.133,1.389,6.167,5.019,6.167c1.891,0,4.074-1.083,6.672-3.311c4.96-4.251,7.424-6.295,9.226-6.295
-                c1.339,0,2.712,1.213,5.102,3.762c4.121,4.396,7.461,6.355,10.833,6.355c2.713,0,5.311-1.296,7.942-3.962
-                c3.104-3.145,5.701-5.239,8.285-5.239c2.116,0,4.441,1.421,7.317,4.473c2.638,2.8,5.674,4.219,9.022,4.219
-                c4.835,0,8.991-2.959,11.27-5.728l0.086-0.104c1.809-2.2,3.237-3.938,5.312-3.938c2.208,0,5.271,1.942,9.359,5.936
-                c0.54,0.743,3.552,4.674,6.86,4.674c1.37,0,2.559-0.65,3.531-1.932l0.203-0.268L116.279,55.814z M114.281,121.405
-                c-0.526,0.599-1.096,0.891-1.734,0.891c-2.053,0-4.51-2.82-5.283-3.907l-0.116-0.136c-4.638-4.541-7.975-6.566-10.82-6.566
-                c-3.021,0-4.884,2.267-6.857,4.667l-0.086,0.104c-1.896,2.307-5.582,4.999-9.725,4.999c-2.775,0-5.322-1.208-7.567-3.59
-                c-3.325-3.528-6.03-5.102-8.772-5.102c-3.278,0-6.251,2.332-9.708,5.835c-2.236,2.265-4.368,3.366-6.518,3.366
-                c-2.772,0-5.664-1.765-9.374-5.723c-2.488-2.654-4.29-4.395-6.561-4.395c-2.515,0-5.045,2.077-10.527,6.777
-                c-2.727,2.337-4.426,2.828-5.37,2.828c-2.662,0-3.017-4.225-3.021-4.225l0.745-62.163c0.332-3.321,4.767-19.625,13.647-28.995
-                c3.893-4.106,10.387-8.632,18.602-11.504c-0.458,0.503-0.744,1.165-0.744,1.898c0,1.565,1.269,2.833,2.833,2.833
-                c1.564,0,2.833-1.269,2.833-2.833c0-1.355-0.954-2.485-2.226-2.764c4.419-1.285,9.269-2.074,14.437-2.074
-                c7.636,0,15.336,1.684,22.887,5.004c26.766,11.771,29.011,39.047,29.027,39.251V121.405z"/>
+            <svg className="ghost text-coral-400 dark:text-[#4F46E5]" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px"
+              width="150.433px" height="103.594px" viewBox="0 0 200 137.728" >
+              <path fill="currentColor" d="M100,31.34 C118.26,31.34 143.6,0.05 170.97,0 C185.94,-0.03 192.62,11.38 192.8,24.97 C192.99,38.6 187.61,47.55 187.48,55.2 C187.31,65.65 200.18,90.57 200,111.07 C199.84,128.69 189.08,139.72 176.49,137.53 C163.84,135.35 149.46,122.85 141.64,120.11 C133.48,117.24 123.87,125.75 100.2,125.75 C76.13,125.75 66.52,117.24 58.46,120.07 C50.54,122.85 36.16,135.35 24.15,137.43 C10.92,139.72 0.16,128.69 0,111.17 C-0.18,90.57 12.69,65.65 12.52,55.28 C12.39,47.55 7.01,38.6 7.2,25.27 C7.38,11.38 14.06,-0.03 28.9,0 C56.4,0.05 81.74,31.34 100,31.34 Z"/>
+              <circle cx="69.44" cy="65.44" r="8.83" fill="#FFFFFF"/>
+              <circle cx="130.56" cy="65.44" r="8.83" fill="#FFFFFF"/>
+              <path d="M71.916,62.782c0.05-1.108-0.809-2.046-1.917-2.095c-0.673-0.03-1.28,0.279-1.667,0.771 c-0.758,0.766-2.483,2.235-4.696,2.358c-1.696,0.094-3.438-0.625-5.191-2.137c-0.003-0.003-0.007-0.006-0.011-0.009l0.002,0.005 c-0.332-0.294-0.757-0.488-1.235-0.509c-1.108-0.049-2.046,0.809-2.095,1.917c-0.032,0.724,0.327,1.37,0.887,1.749 c-0.001,0-0.002-0.001-0.003-0.001c2.221,1.871,4.536,2.88,6.912,2.986c0.333,0.014,0.67,0.012,1.007-0.01 c3.163-0.191,5.572-1.942,6.888-3.166l0.452-0.453c0.021-0.019,0.04-0.041,0.06-0.061l0.034-0.034 c-0.007,0.007-0.015,0.014-0.021,0.02C71.666,63.771,71.892,63.307,71.916,62.782z" fill="#FFFFFF" transform="translate(16.37 -11.21) scale(1.3242)"/>
             </svg>
 
             <p className="shadowFrame">

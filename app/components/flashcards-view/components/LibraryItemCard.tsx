@@ -194,7 +194,7 @@ export default function LibraryItemCard(props: LibraryItemCardProps) {
 
   const dragClass = isDragging ? "opacity-40" : "";
   const dropClass =
-     isOver && !isDragging ? "ring-1 ring-violet-500 dark:ring-btnDark rounded-xl" : "";
+     isOver && !isDragging ? "ring-1 ring-coral-500 dark:ring-btnDark rounded-xl" : "";
 
   const hoverClass =
     isMenuOpen || isNewMenuOpen || isDragging ? "" : "hover:-translate-y-1 hover:drop-shadow-lg";
@@ -252,7 +252,7 @@ export default function LibraryItemCard(props: LibraryItemCardProps) {
       <div className="absolute top-2 left-2 right-0 bottom-0 bg-slate-200 dark:bg-slate-700 rounded-2xl border border-slate-300 dark:border-slate-600 z-0"></div>
       <div className="absolute top-0 left-0 right-2 bottom-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 flex flex-col justify-between shadow-sm z-10">
         <div className="flex justify-between items-start">
-          <div className="p-2.5 bg-violet-100 dark:bg-btnDark/20 text-violet-600 dark:text-indigo-300 rounded-lg">
+          <div className="p-2.5 bg-coral-100 dark:bg-btnDark/20 text-coral-600 dark:text-indigo-300 rounded-lg">
             <Files size={20} />
           </div>
           <MoreMenu {...props} />

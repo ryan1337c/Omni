@@ -29,7 +29,7 @@ export default async function SuccessPage({
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-landingPageLight px-4 text-slate-900 dark:bg-landingPage dark:text-white">
-      <section className="w-full max-w-lg rounded-2xl border border-violet-200 bg-white p-8 text-center shadow-xl dark:border-purple-400/20 dark:bg-slate-900">
+      <section className="w-full max-w-lg rounded-2xl border border-coral-200 bg-white p-8 text-center shadow-xl dark:border-purple-400/20 dark:bg-slate-900">
         <CheckCircle2
           aria-hidden="true"
           className="mx-auto h-16 w-16 text-green-500"
@@ -48,7 +48,7 @@ export default async function SuccessPage({
 
         <Link
           href="/pages/home"
-          className="mt-7 inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 px-5 py-3 font-semibold text-white transition hover:-translate-y-0.5"
+          className="mt-7 inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#F0704F] dark:from-violet-600 to-[#D2432B] dark:to-fuchsia-500 px-5 py-3 font-semibold text-white transition hover:-translate-y-0.5"
         >
           Continue to Mevv
         </Link>

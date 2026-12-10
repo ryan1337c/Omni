@@ -51,7 +51,7 @@ export default function QuizSummaryScreen({
             </h3>
             <p className="text-slate-500 dark:text-slate-400">
               You have answered{" "}
-              <span className="font-bold text-violet-600 dark:text-btnDark">
+              <span className="font-bold text-coral-600 dark:text-btnDark">
                 {answeredCount}
               </span>{" "}
               out of{" "}
@@ -104,7 +104,7 @@ export default function QuizSummaryScreen({
         </button>
         <button
           onClick={onSubmit}
-          className="flex items-center gap-2 px-8 py-2.5 bg-violet-600 hover:bg-violet-700 dark:bg-btnDark dark:hover:brightness-[.9] text-white rounded-lg font-bold shadow-md transition-all"
+          className="flex items-center gap-2 px-8 py-2.5 bg-coral-600 hover:bg-coral-700 dark:bg-btnDark dark:hover:brightness-[.9] text-white rounded-lg font-bold shadow-md transition-all"
         >
           Submit Quiz
         </button>

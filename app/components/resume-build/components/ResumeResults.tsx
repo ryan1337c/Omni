@@ -81,7 +81,7 @@ export default function ResumeResults({ tailored, jobTitle, onStartOver, onError
             type="button"
             onClick={() => download(resume)}
             disabled={isDownloading}
-            className="flex items-center gap-2 rounded-md bg-violet-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-violet-700 disabled:cursor-wait disabled:opacity-70 dark:bg-btnDark dark:hover:brightness-[.9]"
+            className="flex items-center gap-2 rounded-md bg-coral-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-coral-700 disabled:cursor-wait disabled:opacity-70 dark:bg-btnDark dark:hover:brightness-[.9]"
           >
             {isDownloading ? (
               <FiLoader className="h-4 w-4 animate-spin" aria-hidden />

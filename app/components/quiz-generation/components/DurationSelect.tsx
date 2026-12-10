@@ -19,7 +19,7 @@ type DurationSelectProps = {
   onChange: (value: string) => void;
 };
 
-const durationTriggerClasses = `${INPUT_BASE_CLASSES} h-auto outline-none border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 focus:border-btnDark focus:ring-1 focus:ring-btnDark dark:focus:border-btnDark dark:focus:ring-btnDark`;
+const durationTriggerClasses = `${INPUT_BASE_CLASSES} h-auto outline-none border-slate-200 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 focus:border-coral-500 focus:ring-1 focus:ring-coral-500 dark:focus:border-btnDark dark:focus:ring-btnDark`;
 
 export default function DurationSelect({
   value,

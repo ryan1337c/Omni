@@ -19,8 +19,8 @@ const TONE_CLASS: Record<SwitchTone, { on: string; hover: string }> = {
     hover: 'hover:ring-yellow-500 hover:ring-offset-yellow-50 dark:hover:ring-offset-yellow-950',
   },
   indigo: {
-    on: 'bg-btnDark dark:bg-btnDark',
-    hover: 'hover:ring-btnDark dark:hover:ring-offset-slate-800',
+    on: 'bg-coral-500 dark:bg-btnDark',
+    hover: 'hover:ring-coral-500 dark:hover:ring-btnDark dark:hover:ring-offset-slate-800',
   },
 };
 

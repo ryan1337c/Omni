@@ -37,7 +37,7 @@ export default function FigureGrid({ figures }: FigureGridProps) {
             <button
               type="button"
               onClick={() => setEnlarged(index)}
-              className="w-full flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-2 hover:border-violet-300 dark:hover:border-btnDark transition-colors cursor-zoom-in"
+              className="w-full flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-2 hover:border-coral-300 dark:hover:border-btnDark transition-colors cursor-zoom-in"
               title="View full size"
             >
               <img

@@ -31,7 +31,7 @@ export default function RenameItemModal({
         <div className="w-full bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 shadow-2xl">
           <div className="flex justify-between items-start mb-4">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-violet-100 dark:bg-violet-900/30 rounded-lg text-violet-600 dark:text-violet-400">
+              <div className="p-2 bg-coral-100 dark:bg-violet-900/30 rounded-lg text-coral-600 dark:text-violet-400">
                 <Pencil size={24} />
               </div>
               <div>
@@ -63,7 +63,7 @@ export default function RenameItemModal({
                 value={renameValue}
                 onChange={(e) => onRenameValueChange(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && onSave()}
-                className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white border-2 border-slate-200 dark:border-slate-700 focus:border-violet-500 dark:focus:border-violet-500 focus:outline-none transition-colors placeholder:text-slate-400"
+                className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white border-2 border-slate-200 dark:border-slate-700 focus:border-coral-500 dark:focus:border-violet-500 focus:outline-none transition-colors placeholder:text-slate-400"
               />
               <p className="mt-1 text-right text-xs text-slate-400">
                 {renameValue.length}/{MAX_TITLE_LENGTH}
@@ -80,7 +80,7 @@ export default function RenameItemModal({
               <button
                 onClick={onSave}
                 disabled={!renameValue.trim() || renameValue === item.title}
-                className="flex-1 py-3 rounded-xl font-semibold text-white bg-violet-600 hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-md transition-all flex items-center justify-center gap-2"
+                className="flex-1 py-3 rounded-xl font-semibold text-white bg-coral-600 dark:bg-violet-600 hover:bg-coral-700 dark:hover:bg-violet-700 disabled:opacity-50 disabled:cursor-not-allowed shadow-md transition-all flex items-center justify-center gap-2"
               >
                 Save
               </button>

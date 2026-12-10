@@ -191,7 +191,7 @@ const Header = () => {
                 </Link>
                 <Link
                   href="/pages/register"
-                  className="inline-flex items-center gap-2 px-3 lg:px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap text-white bg-[#7c3aed] dark:bg-[#6366f1] shadow-sm hover:brightness-110 hover:shadow-lg hover:shadow-violet-500/20 active:scale-[0.97] transition-all"
+                  className="inline-flex items-center gap-2 px-3 lg:px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap text-white bg-coral-500 dark:bg-[#6366f1] shadow-sm hover:brightness-110 hover:shadow-lg hover:shadow-coral-500/20 dark:hover:shadow-violet-500/20 active:scale-[0.97] transition-all"
                 >
                   <FontAwesomeIcon icon={faUserPlus} className="w-3.5 h-3.5" />
                   Sign Up

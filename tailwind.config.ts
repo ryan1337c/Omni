@@ -35,6 +35,18 @@ const config: Config = {
   			error: '#FF4D4D',
   			launch: '#2F405D',
   			landingPageLight: '#eeece2',
+  			coral: {
+  				'50': '#FEF3F0',
+  				'100': '#FCE6E1',
+  				'200': '#F9CCC1',
+  				'300': '#F4A898',
+  				'400': '#F0704F',
+  				'500': '#E2553A',
+  				'600': '#C9452C',
+  				'700': '#A83822',
+  				'800': '#872D1C',
+  				'900': '#6B2418',
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

@@ -58,7 +58,7 @@ export function ResumeSection({
       <button
         type="button"
         onClick={onAdd}
-        className="mt-[8pt] flex w-full items-center justify-center gap-1 rounded border border-dashed border-slate-300 py-1 font-sans text-xs text-slate-400 opacity-0 transition hover:border-violet-400 hover:text-violet-600 focus-visible:opacity-100 group-hover/paper:opacity-100"
+        className="mt-[8pt] flex w-full items-center justify-center gap-1 rounded border border-dashed border-slate-300 py-1 font-sans text-xs text-slate-400 opacity-0 transition hover:border-coral-400 dark:hover:border-violet-400 hover:text-coral-600 dark:hover:text-violet-600 focus-visible:opacity-100 group-hover/paper:opacity-100"
       >
         <FiPlus className="h-3 w-3" aria-hidden /> {addLabel}
       </button>
@@ -73,7 +73,7 @@ export function ResumeSection({
       {reorder?.dropEdge && (
         <div
           aria-hidden
-          className={`pointer-events-none absolute inset-x-0 h-0.5 rounded bg-violet-500 ${
+          className={`pointer-events-none absolute inset-x-0 h-0.5 rounded bg-coral-500 dark:bg-violet-500 ${
             reorder.dropEdge === 'before' ? '-top-[4pt]' : '-bottom-[4pt]'
           }`}
         />
@@ -92,7 +92,7 @@ export function ResumeSection({
             <button
               type="button"
               onClick={onAdd}
-              className="pointer-events-none ml-2 inline-flex items-center gap-1 rounded border border-dashed border-slate-300 bg-white px-1.5 py-px align-middle font-sans text-[10px] leading-none text-slate-400 opacity-0 transition [font-variant-caps:normal] hover:border-violet-400 hover:text-violet-600 focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover/section:pointer-events-auto group-hover/section:opacity-100 group-focus-within/section:pointer-events-auto group-focus-within/section:opacity-100"
+              className="pointer-events-none ml-2 inline-flex items-center gap-1 rounded border border-dashed border-slate-300 bg-white px-1.5 py-px align-middle font-sans text-[10px] leading-none text-slate-400 opacity-0 transition [font-variant-caps:normal] hover:border-coral-400 dark:hover:border-violet-400 hover:text-coral-600 dark:hover:text-violet-600 focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover/section:pointer-events-auto group-hover/section:opacity-100 group-focus-within/section:pointer-events-auto group-focus-within/section:opacity-100"
             >
               <FiPlus className="h-2.5 w-2.5" aria-hidden /> {addLabel}
             </button>
@@ -105,7 +105,7 @@ export function ResumeSection({
               {...reorder.handleProps}
               aria-hidden
               title="Drag to reorder"
-              className="flex h-5 w-5 cursor-grab items-center justify-center rounded bg-white text-slate-400 shadow-sm ring-1 ring-slate-200 hover:text-violet-600 active:cursor-grabbing"
+              className="flex h-5 w-5 cursor-grab items-center justify-center rounded bg-white text-slate-400 shadow-sm ring-1 ring-slate-200 hover:text-coral-600 dark:hover:text-violet-600 active:cursor-grabbing"
             >
               <GripVertical className="h-3 w-3" />
             </span>

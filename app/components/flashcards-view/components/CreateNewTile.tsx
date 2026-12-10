@@ -21,16 +21,16 @@ export default function CreateNewTile({
     <div
       className={`relative group min-h-52 min-w-0 rounded-2xl transition-all duration-200 ${
         isNewMenuOpen
-          ? "bg-white dark:bg-slate-800 shadow-xl border-2 border-violet-500 dark:border-btnDark z-40"
-          : "border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-violet-400 dark:hover:border-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800/50 z-0"
+          ? "bg-white dark:bg-slate-800 shadow-xl border-2 border-coral-500 dark:border-btnDark z-40"
+          : "border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-coral-400 dark:hover:border-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800/50 z-0"
       }`}
     >
       {!isNewMenuOpen ? (
         <button
           onClick={() => setIsNewMenuOpen(true)}
-          className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-400 hover:text-violet-600 dark:hover:text-slate-200 transition-colors"
+          className="w-full h-full flex flex-col items-center justify-center gap-3 text-slate-400 hover:text-coral-600 dark:hover:text-slate-200 transition-colors"
         >
-          <div className="p-4 rounded-full bg-slate-100 dark:bg-slate-800 group-hover:bg-violet-100 dark:group-hover:bg-slate-700 transition-colors">
+          <div className="p-4 rounded-full bg-slate-100 dark:bg-slate-800 group-hover:bg-coral-100 dark:group-hover:bg-slate-700 transition-colors">
             <Plus size={32} />
           </div>
           <span className="font-semibold">Create New</span>

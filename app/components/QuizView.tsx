@@ -247,7 +247,7 @@ export default function QuizView({ isProcessing, setIsProcessing }: QuizViewProp
           <button 
             disabled={isProcessing}
             onClick={openCreateModal} 
-            className="flex items-center  flex-shrink-0 justify-center gap-2 text-white bg-violet-600 hover:bg-violet-700 dark:bg-btnDark dark:hover:brightness-[.9] px-5 py-3 rounded-lg font-medium transition-all shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center  flex-shrink-0 justify-center gap-2 text-white bg-coral-600 hover:bg-coral-700 dark:bg-btnDark dark:hover:brightness-[.9] px-5 py-3 rounded-lg font-medium transition-all shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Plus size={20} />
             <span>Create New Quiz</span>
@@ -307,7 +307,7 @@ export default function QuizView({ isProcessing, setIsProcessing }: QuizViewProp
 
                     <span className={`flex items-center gap-1 px-2 py-1 rounded-md ${
                         quiz.mode === 'ai' 
-                            ? 'bg-violet-50 text-violet-600 dark:bg-violet-500/10 dark:text-violet-300' 
+                            ? 'bg-coral-50 text-coral-600 dark:bg-violet-500/10 dark:text-violet-300' 
                             : 'bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-300'
                     }`}>
                       {quiz.mode === 'ai' ? <Sparkles size={12} /> : <User size={12} />} 
@@ -333,7 +333,7 @@ export default function QuizView({ isProcessing, setIsProcessing }: QuizViewProp
                          ? isReviewMode
                             ? "bg-green-50 text-green-700 hover:bg-green-100 dark:bg-green-900/20 dark:text-green-300 dark:hover:bg-green-900/30" // Review Style
                             : "bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-900/20 dark:text-amber-300 dark:hover:bg-amber-900/30" // Continue Style
-                         : "bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-500/10 dark:text-indigo-300 dark:hover:bg-indigo-500/20" // Default Take Quiz
+                         : "bg-coral-50 text-coral-700 hover:bg-coral-100 dark:bg-indigo-500/10 dark:text-indigo-300 dark:hover:bg-indigo-500/20" // Default Take Quiz
                     }`}>
                      {hasActiveSession ? (
                         isReviewMode ? (
@@ -350,7 +350,7 @@ export default function QuizView({ isProcessing, setIsProcessing }: QuizViewProp
                     <button 
                         disabled={isProcessing}
                         onClick={() => openEditModal(quiz)}
-                        className="p-2 text-slate-500 hover:text-indigo-600 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-700/50 dark:hover:text-indigo-400 rounded-lg transition-colors"
+                        className="p-2 text-slate-500 hover:text-coral-600 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-700/50 dark:hover:text-indigo-400 rounded-lg transition-colors"
                         title="Edit Quiz"
                     >
                         <Pencil size={18} />
